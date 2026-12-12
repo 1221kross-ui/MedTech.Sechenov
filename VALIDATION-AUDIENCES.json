@@ -1,64 +1,39 @@
 {
-  "version": "2.3.8",
+  "version": "2.3.9",
+  "base": "2.3.8.zip",
   "date": "2026-12-12",
-  "base": "2.3.7.zip",
-  "scope": "Контактный попап, мобильная вторичная кнопка Hero, декоративные линии, идентика футера, точка хлебных крошек.",
   "browser": {
     "engine": "Chromium",
-    "responsive_iframe_widths": [
-      320,
+    "mobile_widths": [
       390,
-      600,
-      768,
-      1440,
-      1920
+      768
     ],
-    "pages_compared": [
-      "index.html",
-      "medical-organizations.html"
+    "audiences_sequence": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
     ],
-    "popup": {
-      "main_and_audience_typography": "matched",
-      "width_px": {
-        "320": 296,
-        "390": 366,
-        "768": 688,
-        "1440": 760,
-        "1920": 760
-      },
-      "horizontal_overflow": false,
-      "mobile_dark_visual_check": "passed"
-    },
-    "hero_secondary_button_center": "passed at 320/390/600/768",
-    "footer_brand_layout": "logo + vertical divider + three label lines; no overlap in measured widths",
-    "breadcrumb_dot": {
-      "light": "#21108e",
-      "dark": "#dbff73"
-    },
-    "mobile_services_background": "visually checked, horizontal orbit scale 1.8, ECG and node coordinates unchanged",
-    "theme_checks": [
-      "light layout and accent",
-      "dark popup",
-      "dark mobile footer",
-      "dark breadcrumb and footer label"
-    ]
+    "revealed_content": "remains open; links focusable",
+    "tablet_overflow": false,
+    "faq": "opening/closing/rapid double click checked",
+    "nav_contact": "uppercase and no border/underline",
+    "illustration": "light SVG visually checked; light/dark XML and geometry checked"
   },
   "static": {
-    "javascript_syntax_files": 20,
+    "js_syntax_files": 20,
     "html_pages": 8,
+    "css_blocks": "passed",
     "local_resources": "passed",
-    "css_balanced_blocks": "passed",
-    "footer_component_connected_pages": 8,
+    "svg_xml": "passed",
     "navigation_preferences": "passed",
-    "page_transitions_180ms": "passed",
-    "archive_integrity": "passed after packaging",
-    "preview_files_in_archive": false
-  },
-  "pending": {
-    "request_item_5": "Incomplete sentence; clarification requested. No additional unprovided footer change was invented."
+    "page_transitions": "passed",
+    "zip": "passed"
   },
   "limits": [
-    "Safari и Firefox отдельно не запускались.",
-    "Браузерная проверка изменённых компонентов выполнена на главной и одной странице направления; остальные направления используют общий шаблон, стили и попап."
+    "No Safari/Firefox run.",
+    "Targeted component QA, not a full visual regression of every page and width."
   ]
 }

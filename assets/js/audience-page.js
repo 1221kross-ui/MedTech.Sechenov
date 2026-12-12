@@ -132,3 +132,26 @@
  window.addEventListener('sechenov-theme-change',paint);
  resize();
 })();
+
+/* Animated native FAQ; interrupted clicks reverse from the current height. */
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ document.querySelectorAll('.faq-list details').forEach(details=>{
+  const summary=details.querySelector('summary');let animation=null,wanted=details.open;
+  function settle(){if(animation){animation.cancel();animation=null;}details.open=wanted;details.style.removeProperty('height');details.style.removeProperty('overflow');}
+  summary.addEventListener('click',event=>{
+   if(!details.animate||reduced.matches)return;
+   event.preventDefault();wanted=!wanted;
+   const start=details.getBoundingClientRect().height;
+   if(animation)animation.cancel();
+   details.open=true;details.style.height='auto';
+   const style=getComputedStyle(details),border=parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth);
+   const end=wanted?details.getBoundingClientRect().height:summary.getBoundingClientRect().height+border;
+   details.style.height=start+'px';details.style.overflow='hidden';
+   const current=details.animate({height:[start+'px',end+'px']},{duration:300,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});
+   animation=current;current.onfinish=()=>{if(animation===current)settle();};
+  });
+  details.addEventListener('toggle',()=>{if(!animation)wanted=details.open;});
+  reduced.addEventListener('change',()=>{if(reduced.matches)settle();});
+ });
+})();

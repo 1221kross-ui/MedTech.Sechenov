@@ -404,3 +404,10 @@ summary:hover,details[open] summary{color:var(--accent)}
 @media(max-width:700px){
  .approach-lines{position:absolute;inset:0 auto 0 -70%;width:240%;max-width:none;height:100%}
 }
+
+/* 2.3.9 */
+.article-nav .article-nav-contact,.article-nav .article-nav-contact:hover{border-bottom:0;text-decoration:none;text-transform:uppercase}
+.faq-list{border-top:0}
+.faq-list details:last-child{border-bottom:0}
+.faq-answer{display:flow-root}
+@media print{.faq-answer{display:block!important}.faq-list details{height:auto!important;overflow:visible!important}}

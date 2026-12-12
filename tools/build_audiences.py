@@ -202,7 +202,7 @@ def artwork(key, dark):
         for a,b in [(256,410),(324,404),(286,458),(339,481),(246,487)]: scene += circle(a,b,7,'#ede7ff',False)
         scene += path('M256 410l68-6-38 54 53 23-93 6 40-29-30-48', '#ede7ff', 1.5) + '</g>'
         scene += circle(646, 585, 47, card, True, 'filter="url(#shadow)"') + cross(626, 565, 40)
-        scene += path('M152 265c24-39 64-53 104-55m-98 59 20-3m-20 3-1-20', line, 1.5)
+        scene += path('M152 265c24-39 64-53 104-55M236 194l20 16-18 17', line, 1.5)
     elif key == 'communities':
         scene = '<g transform="rotate(-5 488 361)">' + browser(295, 182, 425, 298)
         for i,x in enumerate([371,501,631]):
@@ -294,7 +294,7 @@ def generate(root, source_dir, base):
             'header':header, 'footer':footer,
             'hero_button':button('ОБСУДИТЬ ПРОЕКТ','#contact').replace('href="#contact"', 'href="#contact" data-panel="contact" aria-haspopup="dialog" aria-controls="dialog"'),
             'solutions_link':text_link('Посмотреть решения','#solutions'),
-            'nav_contact_link':text_link('Написать нам','#contact','article-nav-contact',True),
+            'nav_contact_link':text_link('НАПИСАТЬ НАМ','#contact','article-nav-contact',True),
             'mailto':'mailto:design@staff.sechenov.ru',
             'solutions':''.join(f'<article class="solution-card">{icon(symbol)}<div><h3>{esc(title)}</h3><p>{esc(text)}</p></div></article>' for symbol,title,text in page['solutions']),
             'project_name':esc(name),'project_text':esc(desc),'project_type':esc(kind),
@@ -305,7 +305,7 @@ def generate(root, source_dir, base):
             'steps':''.join(f'<li><h3>{esc(t)}</h3><p>{esc(p)}</p></li>' for t,p in page['steps']),
             'source_links':'<div class="source-links">'+''.join(f'<a href="{esc(url)}">{esc(label)}</a>' for label,url in page['source_links'])+'</div>' if page.get('source_links') else '',
             'process':''.join(f'<li><h3>{esc(t)}</h3><p>{esc(p)}</p></li>' for t,p in page['process']),
-            'faq':''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq),
+            'faq':''.join(f'<details><summary>{esc(q)}</summary><div class="faq-answer"><p>{esc(a)}</p></div></details>' for q,a in faq),
             'brief':''.join(f'<li>{esc(t)}</li>' for t in page['brief']),
             'related':''.join(f'<a href="{esc(p["slug"])}.html">{esc(p["audience"])}</a>' for p in pages if p!=page),
             'structured_data':structured(page,base),
