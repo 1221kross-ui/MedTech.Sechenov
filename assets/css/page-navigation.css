@@ -1,0 +1,7 @@
+/* A returning home page is revealed only after its saved scene is positioned. */
+html.home-restoring{scroll-behavior:auto!important;overflow-anchor:none}
+html.home-restoring body{opacity:0;pointer-events:none}
+html.home-return-reveal body{animation:home-return-reveal 180ms ease-out both}
+@keyframes home-return-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html.home-return-reveal body{animation:none}}
+@media print{html.home-restoring body{opacity:1}}

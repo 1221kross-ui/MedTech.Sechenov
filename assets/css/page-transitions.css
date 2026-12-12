@@ -1,0 +1,10 @@
+/* The same fade as the approved home-return animation. No layout or scroll changes. */
+html.page-enter-pending body{opacity:0;pointer-events:none}
+html.page-entering body{animation:home-return-reveal 180ms ease-out both}
+html.page-leaving body{opacity:0;pointer-events:none;animation:none;transition:opacity 180ms ease-out}
+@keyframes home-return-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ html.page-enter-pending body,html.page-leaving body{opacity:1;pointer-events:auto}
+ html.page-entering body,html.page-leaving body{animation:none;transition:none}
+}
+@media print{html.page-enter-pending body,html.page-leaving body{opacity:1;pointer-events:auto;animation:none;transition:none}}

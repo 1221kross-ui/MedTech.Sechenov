@@ -1,0 +1,37 @@
+{
+  "version": "2.3.7",
+  "date": "2026-12-12",
+  "base": "2.3.6.zip",
+  "scope": "Небольшой подъём кнопок главной при наведении, как в блоке 03.",
+  "browser": {
+    "engine": "Chromium",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "reference_services_03": {
+      "hover_translate_y_px": -2,
+      "duration_ms": 250
+    },
+    "hover_translate_y_px": {
+      "audiences_02": -2,
+      "projects_04_primary": -2,
+      "projects_04_text": -2,
+      "process_06": -2
+    },
+    "magnetic_shift_outside_hero_header": false,
+    "hero_magnetic_effect": "preserved",
+    "external_project_arrow_hover_angle": 45
+  },
+  "static": {
+    "shared_css_regeneration": "passed",
+    "javascript_changes": false,
+    "html_changes": false,
+    "layout_property_changes": false,
+    "navigation_changes": false,
+    "reduced_motion": "hover lift applies only with no-preference"
+  },
+  "limits": [
+    "Safari и Firefox отдельно не запускались."
+  ]
+}

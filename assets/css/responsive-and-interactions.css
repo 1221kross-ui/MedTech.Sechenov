@@ -1,0 +1,214 @@
+/* Short rules follow their labels, without a fixed-width empty label column. */
+.section-band{grid-template-columns:max-content minmax(0,1fr)!important;column-gap:16px!important}
+@media(max-width:900px){.section-band{column-gap:12px!important}.section-band>.section-rule{width:clamp(48px,14vw,80px)!important}}
+/* One glow shares the existing cursor's position and easing across all scenes. */
+.site-cursor-glow{position:fixed;left:0;top:0;width:800px;height:800px;border-radius:50%;pointer-events:none;z-index:50;opacity:0;transform:translate3d(-1000px,-1000px,0) translate(-50%,-50%);background:radial-gradient(circle,#7a68ef24 0%,#7a68ef12 30%,#21108e05 54%,transparent 72%);transition:opacity .18s;will-change:transform,opacity;contain:strict}
+:root[data-theme=dark] .site-cursor-glow{background:radial-gradient(circle,#dbff7319 0%,#dbff730c 32%,transparent 70%)}
+.site:before,.audience-stage:before,#projects:before,#stats:before,#process:before{background:none!important;opacity:0!important}
+#services .scene-halo{background:none!important;opacity:0!important}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.site-cursor-glow{display:none}}
+/* The process has the same quiet medical linework as the services and figures. */
+#process .process-decoration{opacity:1;color:var(--accent)}
+#process .process-orbits{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor}
+#process .process-guide{stroke-width:1;stroke-opacity:.16;vector-effect:non-scaling-stroke}
+#process .process-coordinate{stroke-width:.8;stroke-opacity:.16;stroke-dasharray:1 9;vector-effect:non-scaling-stroke}
+#process .process-ecg{stroke-width:1.1;stroke-opacity:.16;vector-effect:non-scaling-stroke}
+#process .process-travel{stroke-width:2;stroke-opacity:.56;stroke-linecap:round;stroke-dasharray:2 998;vector-effect:non-scaling-stroke;animation:process-line-travel 22s linear infinite;animation-play-state:paused;filter:drop-shadow(0 0 4px #21108e40)}
+#process .process-travel.second{animation-delay:-11s;animation-direction:reverse}
+#process.process-entered .process-travel{animation-play-state:running}
+.process-medical{position:absolute;display:block;width:54px;aspect-ratio:1;pointer-events:none;color:var(--accent);opacity:.52;animation:process-medical-drift 8s ease-in-out infinite;animation-play-state:paused}
+.process-medical svg{display:block;width:100%;height:100%;overflow:visible}
+#process.process-entered .process-medical{animation-play-state:running}
+.process-medical-cross{left:46%;top:84%;width:50px;animation-delay:-2s}
+.process-medical-monitor{left:92%;top:77%;width:58px;animation-delay:-4s}
+.process-medical-tube{left:94%;top:18%;width:48px;animation-delay:-6s}
+.process-step-medical{display:none}
+#process.process-inview .process-step{filter:blur(3px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--step-delay,0ms)}
+#process.process-inview .process-step.is-visible{filter:blur(0)}
+#process .process-outcome{position:relative}
+#process .process-outcome:after{content:'';position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--accent);opacity:.32;transform:scaleX(0);transform-origin:left;transition:transform .95s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--step-delay,0ms) + 180ms)}
+#process .process-step.is-visible .process-outcome:after{transform:scaleX(1)}
+:root[data-theme=dark] #process .process-medical{color:#c4a2ff}
+:root[data-theme=dark] #process .process-medical svg [fill="#fff"]{fill:#211633}
+:root[data-theme=dark] #process .process-medical svg [fill="#e5eaff"],:root[data-theme=dark] #process .process-medical svg [fill="#eef2ff"],:root[data-theme=dark] #process .process-medical svg [fill="#dce6fb"]{fill:#342447}
+:root[data-theme=dark] #process .process-travel{filter:drop-shadow(0 0 4px #dbff7340)}
+@keyframes process-line-travel{to{stroke-dashoffset:-1000}}
+@keyframes process-medical-drift{0%,100%{transform:translate(-50%,-50%) rotate(-3deg)}50%{transform:translate(-50%,calc(-50% - 6px)) rotate(3deg)}}
+@media(max-width:1200px),(max-height:650px){
+ #process .process-decoration>.process-medical{display:none}
+ .process-step-medical{display:block;left:auto;right:14px;top:28px;width:40px;animation-name:process-step-medical-drift;animation-delay:-2s}
+}
+@media(max-width:600px){
+ .process-step-medical{right:auto;left:24px;top:102px;width:28px}
+ #process .process-guide{stroke-opacity:.12}
+ #process .process-ecg{stroke-opacity:.12}
+}
+@keyframes process-step-medical-drift{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){
+ #process.process-inview .process-step{opacity:1;transform:none;filter:none;transition:none}
+ #process .process-outcome:after{transform:scaleX(1);transition:none}
+ #process .process-medical,#process .process-travel{animation:none!important}
+}
+
+/* The lower four project cards reserve their flexible space for photography. */
+@media(min-width:1201px) and (min-height:651px){
+ #projects .project-secondary{grid-template-rows:minmax(0,1fr) auto;gap:12px;align-items:stretch}
+ #projects .project-secondary>.project-preview{height:100%;min-height:0;align-self:stretch}
+ #projects .project-secondary .project-photo-frame{height:100%;min-height:0;aspect-ratio:auto}
+ #projects .project-secondary .project-copy{height:auto;grid-template-rows:repeat(5,max-content);align-content:start;gap:6px 10px}
+ #projects .project-secondary .project-title{min-height:0}
+ #projects .project-secondary .project-summary{min-height:2.8em}
+ #projects .project-secondary .project-site-link{align-self:start;margin-top:0;padding:8px 0}
+}
+/* Keep the compact desktop staircase in the centre of its available row. */
+@media(min-width:1201px) and (max-width:1600px) and (min-height:651px){
+ #audiences .segment-2{top:29.5%}
+ #process .process-staircase{align-self:center;padding-top:0}
+}
+/* A visible pair of rounded controls shares the mobile header. */
+.mobile-header-actions{display:contents}
+.mobile-theme-toggle{display:none}
+.centre-name .centre-line{display:inline}
+.centre-name .centre-line+.centre-line:before{content:' '}
+.menu-button svg{width:21px;height:21px;display:block}
+@media(max-width:900px){
+ .site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;padding:12px 0;row-gap:0}
+ .site-header .brand-lockup{flex:1 1 auto;min-width:0;gap:10px;margin:0}
+ .site-header .brand-link{flex:0 0 clamp(80px,25vw,104px);max-width:none}
+ .site-header .brand-separator{display:none}
+ .site-header .centre-name{flex:1 1 auto;max-width:none;font-size:9.2px;font-weight:400;line-height:1.35;letter-spacing:-.02em}
+ .site-header .centre-name .centre-line{display:block;white-space:nowrap}
+ .site-header .centre-name .centre-line+.centre-line:before{content:none}
+ .site-header>.cut-button,.site-header>.site-nav{display:none}
+ .mobile-header-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+ .mobile-header-actions .theme-toggle,.mobile-header-actions .menu-button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:40px;flex:0 0 38px;border-radius:11px;padding:0;min-height:40px}
+ .mobile-header-actions .theme-toggle{background:#21108e09;border:1px solid #21108e38;color:#21108e}
+ .mobile-header-actions .menu-button{background:#21108e;color:#fff;border:1px solid #21108e;box-shadow:0 3px 10px #21108e18}
+ :root[data-theme=dark] .mobile-header-actions .theme-toggle{background:#dbff730c;color:#dbff73;border-color:#dbff7355}
+ :root[data-theme=dark] .mobile-header-actions .menu-button{background:#dbff73;color:#21108e;border-color:#dbff73}
+ #services .node-layer{height:118px;flex:0 0 118px;margin-top:4px}
+ #services .service-map{margin-top:12px;padding-bottom:10px}
+ #services .focus-detail{margin-top:18px;padding-top:18px}
+ #services .focus-content{gap:14px}
+ #services{min-height:0;padding-bottom:28px}
+ #services .wave-node[aria-pressed=false]>span{width:12px;height:12px}
+ #services .wave-node[aria-pressed=false]>span:before{inset:3.5px}
+ #contact-scene{min-height:0;gap:0;justify-content:flex-start}
+ #contact-scene .contact-visual{margin-top:20px;padding-top:0}
+}
+@media(max-width:360px){
+ .site-header{gap:8px;min-height:78px;padding:10px 0}
+ .site-header .brand-lockup{gap:7px}
+ .site-header .brand-link{flex-basis:76px}
+ .site-header .centre-name{font-size:8px}
+ .mobile-header-actions{gap:6px}
+ .mobile-header-actions .theme-toggle,.mobile-header-actions .menu-button{width:36px;flex-basis:36px;height:38px;min-height:38px;border-radius:10px}
+ #services .node-layer{height:110px;flex-basis:110px}
+}
+
+/* The divider and controls keep the three-line mobile lockup together. */
+@media(max-width:900px){
+ .site-header .brand-separator{display:block;flex:0 0 1px;width:1px;height:38px;margin:0;background:var(--line)}
+ .hero-actions{width:100%}
+ .hero-actions .cut-button{width:100%;max-width:none;min-width:0;justify-content:space-between}
+ #process .process-action-row{width:100%}
+ #process .process-action-row .detail-button{width:100%;max-width:none;min-width:0;justify-content:space-between;padding:0 28px}
+ #dialog[data-kind=menu] h2{font-size:clamp(23px,6.7vw,29px);line-height:1.15;max-width:100%}
+}
+#contact-scene .contact-link{font-size:clamp(26px,2.15vw,42px);letter-spacing:-.035em;max-width:100%}
+@media(max-width:900px){
+ #contact-scene .contact-link{font-size:clamp(17px,5.1vw,30px);letter-spacing:-.035em;white-space:nowrap;overflow-wrap:normal}
+}
+
+#services .section-top.section-band>span,#projects .projects-eyebrow>p:first-child,#stats .stats-eyebrow>p:first-child,#process .process-eyebrow>p:first-child{text-transform:uppercase}
+#dialog[data-kind=menu] .menu-list .menu-contact-button{display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:52px;min-height:52px;margin:24px 0 0;padding:0 28px;border:0;font:500 13px/1.25 var(--mono);letter-spacing:.025em;--button-bg:var(--accent);--button-fg:#fff;color:var(--button-fg)}
+:root[data-theme=dark] #dialog[data-kind=menu] .menu-list .menu-contact-button{--button-fg:#21108e}
+@media(max-width:900px){
+ .hero-actions .cut-button,#process .process-action-row .detail-button{justify-content:center;gap:14px}
+ .hero-actions .text-link{margin-inline:auto;justify-content:center}
+}
+
+/* Reserve final glyph widths so adjacent descriptions stay in place. */
+.stats-count,.stats-unit[data-count-unit]{display:inline-grid;vertical-align:baseline}
+.stats-count:before{content:attr(data-count-to);grid-area:1/1;visibility:hidden;pointer-events:none}
+.stats-count-value,.stats-unit-value{grid-area:1/1;text-align:left;font-variant-numeric:lining-nums tabular-nums}
+.stats-unit[data-count-unit]:before{content:'года';grid-area:1/1;visibility:hidden;pointer-events:none}
+.skill-mobile-arrow{display:none}
+@media(max-width:900px){
+ #dialog[data-kind=menu] .menu-list .menu-contact-button{height:60px;min-height:60px;padding:0 20px;gap:14px;font-size:14px;font-weight:600;line-height:1.25}
+ .competencies .skill-link:nth-of-type(n){display:block}
+ .competencies .skill-link:after{content:none}
+ .competencies .skill-mobile-arrow{display:inline;white-space:nowrap;color:#717990}
+ :root[data-theme=dark] .competencies .skill-mobile-arrow{color:#a693bf}
+ #projects .projects-intro{white-space:normal;min-width:0;width:auto;max-width:100%;text-wrap:balance}
+ #process .process-step.is-scroll-filled .process-number{color:var(--accent);-webkit-text-stroke-color:var(--accent)}
+}
+
+#audiences .audience-top .note{font-size:11px;line-height:1.5;text-align:right;max-width:36%}
+#contact-scene .footer-meta .privacy-link,#dialog[data-kind=contact] .privacy-link,.cookie-notice a{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+#contact-scene .footer-meta .privacy-link{font:inherit;color:inherit}
+.cookie-notice a{color:var(--accent)}
+#dialog[data-kind=contact] .contact-email{margin-bottom:12px}
+#dialog[data-kind=contact] .dialog-note{margin:0}
+#dialog[data-kind=contact] .dialog-privacy{margin:18px 0 0;color:var(--muted);font:400 11px/1.5 var(--sans)}
+#dialog[data-kind=contact] .privacy-link{color:inherit}
+.cookie-notice{position:fixed;right:var(--margin);bottom:max(20px,env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:16px;width:min(460px,calc(100% - 2 * var(--margin)));max-width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#22242c;box-shadow:0 12px 36px #21108e22;box-sizing:border-box;font:400 14px/1.4 var(--sans)}
+.cookie-notice[hidden]{display:none}
+.cookie-notice p{margin:0;min-width:0}
+.cookie-notice .cut-button{flex:none;width:auto;height:44px;min-height:44px;padding:0 17px;text-transform:none;font:500 13px/1.2 var(--sans)}
+.cookie-notice a:focus-visible,.cookie-notice button:focus-visible,.privacy-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:root[data-theme=dark] .cookie-notice{background:#1b142d;color:#f3f0ff;box-shadow:0 12px 36px #0005}
+@media (min-width:901px) and (max-width:1200px){
+ #audiences .audience-top .note{max-width:33%}
+ #audiences .segment-3 .topic-teaser{flex-direction:column;gap:10px}
+ #projects .projects-intro{white-space:normal}
+}
+@media (min-width:901px) and (max-height:700px){
+ #audiences .audience-stage{min-height:700px}
+ #audiences .audience-view{height:max(592px,calc(100svh - 108px))}
+ #audiences .segment-1,#audiences .segment-2{top:34%}
+ #audiences .segment-3,#audiences .segment-4,#audiences .segment-5{top:67%}
+ #contact-scene{min-height:660px}
+}
+@media (max-width:900px){
+ #audiences .audience-top .note{max-width:100%;text-align:left;line-height:1.6}
+ #audiences .segment-3 .topic-title{font-size:clamp(23px,6.7vw,49px)}
+ .cookie-notice{left:50%;right:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%)}
+}
+@media (min-width:901px) and (max-width:1100px){#services .service-map .label-7{width:max-content}}
+@media (max-width:360px){#audiences .type-heading{font-size:clamp(27px,9.25vw,34px)}}
+@media (max-width:370px){.cookie-notice{gap:10px;padding:12px;font-size:13px}.cookie-notice .cut-button{padding:0 13px}}
+
+@media (min-width:601px) and (max-width:900px){
+ .hero{height:auto;min-height:var(--hero-height,calc(100svh - 220px))}
+ .hero-copy{align-self:stretch;display:flex;flex-direction:column}
+ .hero-description{max-width:min(660px,74%)}
+ .hero-actions{margin-top:auto;padding-top:clamp(90px,18vw,148px)}
+ .competencies{padding-bottom:44px}
+ .audience-contact{margin-bottom:40px}
+ #services #services-title{margin-top:22px}
+ #stats{height:auto;min-height:0;align-content:start;gap:22px;padding-bottom:36px}
+ #stats .stats-eyebrow{row-gap:8px}
+ #stats .stats-field{align-content:start;row-gap:34px;padding:8px 0 0}
+ #stats .stats-copy{margin-top:12px}
+ #stats .stats-tasks,#stats .stats-clinic{margin-top:20px}
+ #process{min-height:0;align-content:start}
+}
+
+/* Direction communicates the destination: horizontal within the site, diagonal outside it. */
+.button-arrow{transform:rotate(0);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.text-link:not(.external-link):is(:hover,:focus-visible) .button-arrow,
+.cut-button:not(.external-link):is(:hover,:focus-visible) .button-arrow{transform:translateX(5px)}
+.external-link .button-arrow{transform:rotate(-45deg)}
+.external-link:is(:hover,:focus-visible) .button-arrow{transform:translate(4px,-4px) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.button-arrow{transition:none!important}.cut-button{transform:none!important}}
+
+/* Match the services CTA: a small hover lift, independent of pointer tracking. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(#audiences,#projects,#process) .cut-button{transition:color .25s,transform .25s,filter .25s}
+ :is(#audiences,#projects,#process) .cut-button:is(:hover,:focus-visible){transform:translateY(-2px)}
+ :is(#audiences,#projects,#process) .cut-button:active{transform:translateY(0)}
+ #projects .project-site-link{transition:color .2s,border-color .2s,transform .25s}
+ #projects .project-site-link:is(:hover,:focus-visible){transform:translateY(-2px)}
+ #projects .project-site-link:active{transform:translateY(0)}
+}
