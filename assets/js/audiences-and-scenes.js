@@ -9,7 +9,6 @@
  const cut=(v,a,b)=>Math.max(a,Math.min(b,v));
  let active=0,mode=innerWidth>=901?'pages':'standard',lastSceneIndex=initialScene;
  let wheelAmount=0,lastWheelAt=0,pageLockUntil=0;
- let audienceManualY=null;
  const shapePath=new DOMParser().parseFromString(window.SECHENOV_BUTTON_SHAPE,'image/svg+xml').querySelector('path').getAttribute('d');
  // Resize only the straight middle. Both corner diagonals and their radii keep the hero geometry.
  function sizeButton(button){window.SECHENOV_BUTTONS.size(button)}
@@ -18,9 +17,8 @@
  prepareButtons();new MutationObserver(()=>prepareButtons(localDialog)).observe(document.getElementById('dialog-content'),{childList:true});
  function selectAudience(index,source='manual'){
   if(index<0||index>=data.length)return;
-  if(source==='manual')audienceManualY=scrollY;
   const changed=active!==index;active=index;window.sechenovAudienceIndex=index;
-  document.querySelectorAll('.topic').forEach(t=>{const yes=Number(t.dataset.audience)===index;t.classList.toggle('selected',yes);if(yes&&innerWidth<=900)t.classList.add('scroll-revealed');t.querySelector('.topic-trigger').setAttribute('aria-pressed',String(yes));t.querySelector('.detail-button').tabIndex=yes||(innerWidth<=900&&t.classList.contains('scroll-revealed'))?0:-1});
+  document.querySelectorAll('.topic').forEach(t=>{const yes=Number(t.dataset.audience)===index;t.classList.toggle('selected',yes);t.querySelector('.topic-trigger').setAttribute('aria-pressed',String(yes));t.querySelector('.detail-button').tabIndex=yes?0:-1});
   if(changed&&source==='manual')document.getElementById('audience-live').textContent=data[index].title+'. '+data[index].summary;
  }
  function navigate(index,instant=false){
@@ -100,18 +98,5 @@
 
  selectAudience(returnState?.audience??0);setMode(Boolean(returnState));
  Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2000))]).then(()=>{requestAnimationFrame(()=>{resizeExtra();if(!window.SECHENOV_NAVIGATION?.restore())navigate(initialScene,true);requestAnimationFrame(()=>{resizeExtra();updateScroll();window.sechenovReady=true;window.SECHENOV_NAVIGATION?.reveal()})})});
- let audienceLastY=scrollY,audienceFrame=0;
- function followAudienceScroll(){
-  audienceFrame=0;
-  const y=scrollY,down=y>audienceLastY+1;audienceLastY=y;
-  if(innerWidth>900||!down||localDialog.open||document.getElementById('service-dialog')?.open)return;
-  if(audienceManualY!==null&&Math.abs(y-audienceManualY)<40)return;
-  const box=wrapper.getBoundingClientRect(),line=innerHeight*.42;
-  if(box.top>line||box.bottom<line)return;
-  let candidate=active;
-  const next=topicTriggers.findIndex((trigger,index)=>index>active&&trigger.getBoundingClientRect().top<=line);if(next>=0)candidate=next;
-  if(candidate!==active){audienceManualY=null;selectAudience(candidate,'scroll');}
- }
- window.addEventListener('scroll',()=>{if(!audienceFrame)audienceFrame=requestAnimationFrame(followAudienceScroll);},{passive:true});
  window.SECHENOV_SITE={selectAudience,setMode,navigate,get state(){return {active,mode,scene:lastSceneIndex,paused:reduce.matches}}};
 })();

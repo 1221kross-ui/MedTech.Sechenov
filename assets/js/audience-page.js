@@ -1,12 +1,12 @@
 (()=>{
   'use strict';
   const root=document.documentElement;
-  const artwork=document.querySelector('[data-audience-art]');
-  const syncArt=()=>{if(!artwork)return;const theme=root.dataset.theme==='dark'?'dark':'light';const path='assets/images/audiences/'+artwork.dataset.audienceArt+'-'+theme+'.svg';if(artwork.getAttribute('src')!==path)artwork.src=path;};
+  const artwork=document.querySelector('[data-audience-art],[data-service-art]');
+  const syncArt=()=>{if(!artwork)return;const theme=root.dataset.theme==='dark'?'dark':'light';const path='assets/images/'+(artwork.dataset.serviceArt?'services/':'audiences/')+(artwork.dataset.serviceArt||artwork.dataset.audienceArt)+'-'+theme+'.svg';if(artwork.getAttribute('src')!==path)artwork.src=path;};
   syncArt();
   window.addEventListener('sechenov-theme-change',syncArt);
   const motion=matchMedia('(prefers-reduced-motion:reduce)');
-  const revealItems=[...document.querySelectorAll('.solutions>.section-band,.solutions>h2,.solution-card,.case-copy,.case-visual,.case-extra,.expertise-panel,.section-copy,.timeline>li,.faq-list>details,.contact-copy,.contact-brief,.other-heading,.other-links>a')];
+  const revealItems=[...document.querySelectorAll('.service-audiences,.solutions>.section-band,.solutions>h2,.solution-card,.case-copy,.case-visual,.case-extra,.expertise-panel,.section-copy,.timeline>li,.faq-list>details,.contact-copy,.contact-brief,.other-heading,.other-links>a')];
   if(!motion.matches&&'IntersectionObserver' in window){
     revealItems.forEach(element=>{
       element.classList.add('reveal-item');

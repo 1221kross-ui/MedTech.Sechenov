@@ -24,20 +24,21 @@
  function selectService(i,{animate=true,announce=true}={}){
    i=Math.max(0,Math.min(count-1,Number(i)));if(!Number.isFinite(i))return;
    const changed=active!==i;active=i;scene.dataset.active=i;
-   labels.forEach((label,k)=>{label.setAttribute('aria-pressed',String(k===i));label.tabIndex=0});
+   labels.forEach((label,k)=>{label.setAttribute('aria-pressed',String(k===i));label.tabIndex=k===i?0:-1});
    nodes.forEach((node,k)=>{node.setAttribute('aria-pressed',String(k===i));node.tabIndex=-1});
    $('#focus-title').innerHTML=lines[i].map(line=>`<span>${line}</span>`).join('');
    $('#focus-title').classList.toggle('long',i===2);$('#focus-title').classList.toggle('medium',[4,5].includes(i));
    $('#focus-summary').textContent=services[i].summary;
    $('#focus-scope').replaceChildren(...services[i].scope.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
    $('#focus-case-count').textContent=services[i].casesLabel;
-   $('.detail-open').setAttribute('aria-label',`Написать нам: ${services[i].title}`);
+   $('.detail-open').setAttribute('aria-label',`Подробнее: ${services[i].title}`);
+   $('.detail-open').href=services[i].page;
    if(changed&&animate)revealDetail();
    if(changed&&announce)$('#service-live').textContent=`${number(i)}. ${services[i].title}. ${services[i].summary}`;
    syncServiceSlider(i,animate);measureStems();observeButtons(focus);wake();
  }
 
- labels.forEach((label,i)=>label.setAttribute('aria-label',`${number(i)}. ${services[i].title}`));
+ labels.forEach((label,i)=>{label.setAttribute('aria-label',`${number(i)}. ${services[i].title}`);label.tabIndex=i===0?0:-1});
  const serviceSlider=$('.service-map');
  function syncServiceSlider(i,animate=true){
    if(!mobile.matches)return;
@@ -331,7 +332,7 @@
  reduced.addEventListener('change',()=>{if(reduced.matches){hintAnimation?.cancel();swipeHint.dataset.state='static';swipeHint.classList.remove('is-finished')}else updateSwipeHint()});
 
  document.fonts.ready.then(()=>{
-   ready=true;entryTime=performance.now();selectService(active,{animate:false,announce:false});resize();observeButtons();
+   ready=true;entryTime=performance.now();selectService(window.SECHENOV_NAVIGATION?.initialService??window.SECHENOV_NAVIGATION?.returnState?.service??active,{animate:false,announce:false});resize();observeButtons();
    if(!reduced.matches){
      $('#services-title').animate([{opacity:0,transform:'translateY(30px)',filter:'blur(4px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:1000,easing:'cubic-bezier(.16,1,.3,1)'});
      labels.forEach((label,i)=>label.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,delay:120+i*50,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));

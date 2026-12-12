@@ -14,7 +14,8 @@ window.SECHENOV_WAVE_SERVICES=[
       "Презентации для руководства"
     ],
     "cases": 4,
-    "casesLabel": "4 кейса"
+    "casesLabel": "4 кейса",
+    "page": "design-branding.html"
   },
   {
     "id": "ux",
@@ -31,7 +32,8 @@ window.SECHENOV_WAVE_SERVICES=[
       "Интерактивные прототипы"
     ],
     "cases": 5,
-    "casesLabel": "5 кейсов"
+    "casesLabel": "5 кейсов",
+    "page": "ux-research-prototyping.html"
   },
   {
     "id": "web",
@@ -48,7 +50,8 @@ window.SECHENOV_WAVE_SERVICES=[
       "Перенос сайтов и серверы"
     ],
     "cases": 18,
-    "casesLabel": "18 кейсов"
+    "casesLabel": "18 кейсов",
+    "page": "web-development.html"
   },
   {
     "id": "ai",
@@ -65,7 +68,8 @@ window.SECHENOV_WAVE_SERVICES=[
       "Автоматизация процессов и боты"
     ],
     "cases": 5,
-    "casesLabel": "5 кейсов"
+    "casesLabel": "5 кейсов",
+    "page": "ai-automation.html"
   },
   {
     "id": "marketing",
@@ -81,7 +85,8 @@ window.SECHENOV_WAVE_SERVICES=[
       "Продвижение медицинских услуг"
     ],
     "cases": 1,
-    "casesLabel": "1 кейс"
+    "casesLabel": "1 кейс",
+    "page": "marketing-promotion.html"
   },
   {
     "id": "content",
@@ -98,7 +103,8 @@ window.SECHENOV_WAVE_SERVICES=[
       "Подготовка отчётности"
     ],
     "cases": 3,
-    "casesLabel": "3 кейса"
+    "casesLabel": "3 кейса",
+    "page": "content-research.html"
   },
   {
     "id": "analytics",
@@ -114,7 +120,8 @@ window.SECHENOV_WAVE_SERVICES=[
       "Дашборды"
     ],
     "cases": 2,
-    "casesLabel": "2 кейса"
+    "casesLabel": "2 кейса",
+    "page": "web-analytics-reporting.html"
   },
   {
     "id": "events",
@@ -131,7 +138,8 @@ window.SECHENOV_WAVE_SERVICES=[
       "Материалы и оформление"
     ],
     "cases": 6,
-    "casesLabel": "6 кейсов"
+    "casesLabel": "6 кейсов",
+    "page": "event-support.html"
   }
 ];
 window.SECHENOV_WAVE_LINES=[

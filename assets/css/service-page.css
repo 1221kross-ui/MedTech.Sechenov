@@ -1,0 +1,22 @@
+/* Service pages use the approved audience shell, grid and shared controls. */
+.service-audiences{padding-block:40px 64px;border-top:1px solid var(--line)}
+.service-audiences h2{max-width:18ch}
+.service-audience-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.service-audience-links>a{display:flex;align-items:center;gap:16px;border-block:1px solid var(--line);padding:24px 0;font-size:clamp(18px,1.3vw,24px);line-height:1.3;min-width:0;transition:color .25s}
+.service-audience-links .line-icon{width:28px;height:28px;flex-shrink:0}
+.service-audience-links>a>span:last-child{margin-left:auto;color:var(--accent);flex-shrink:0;transition:transform .25s}
+.service-audience-links>a:is(:hover,:focus-visible){color:var(--accent)}
+.service-audience-links>a:is(:hover,:focus-visible)>span:last-child{transform:translateX(4px)}
+.service-flow{display:grid;gap:24px;align-content:center;min-height:320px;padding:40px;background:var(--surface,#f2f1fc);border:1px solid var(--line);border-radius:24px;position:relative;overflow:hidden}
+.service-flow:before{content:'';position:absolute;inset:-40% -20%;border:1px solid var(--line);border-radius:50%;transform:rotate(-25deg);pointer-events:none}
+.service-flow>div{display:flex;align-items:center;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line);font-size:clamp(22px,1.8vw,32px);line-height:1.2;position:relative}
+.service-flow>div:last-child{border:0;padding:0}
+.service-flow .line-icon{width:32px;height:32px;flex-shrink:0}
+.service-scheme{min-width:0}
+[data-service-page] .aud-hero h1{max-width:16ch}
+[data-service-page] .case-copy .project-link{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+[data-service-page] .article-nav-links{gap:clamp(16px,1.9vw,40px)}
+@media(max-width:1100px){[data-service-page] .article-nav-label{grid-column:1/3}[data-service-page] .article-nav-links{gap:16px}[data-service-page] .article-nav-links a{font-size:13px}}
+@media(max-width:900px){.service-audience-links{grid-template-columns:1fr;gap:0}.service-audiences{padding-block:32px 48px}.service-audience-links>a{border-bottom:0}.service-audience-links>a:last-child{border-bottom:1px solid var(--line)}[data-service-page] .aud-hero h1{max-width:100%}.service-flow{padding:32px;min-height:280px}}
+@media(max-width:600px){.service-audience-links{margin-top:24px}.service-audience-links>a{padding:20px 0;font-size:18px}.service-flow{padding:24px;gap:20px;min-height:260px}.service-flow>div{font-size:22px;gap:16px}}
+@media(prefers-reduced-motion:reduce){.service-audience-links>a,.service-audience-links>a>span:last-child{transition:none;transform:none!important}}

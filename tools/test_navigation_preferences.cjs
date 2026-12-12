@@ -50,6 +50,22 @@ let c2=make('index.html');c2.run(cookies);assert.equal(c2.notice.hidden,true);
 let c3=make('pharmaceutical-companies.html');c3.run(cookies);assert.equal(c3.notice.hidden,true);
 shared.delete('sechenov.cookie-notice.v1');c3.fire('storage',{key:'sechenov.cookie-notice.v1'});assert.equal(c3.notice.hidden,false);shared.set('sechenov.cookie-notice.v1','accepted');c3.fire('storage',{key:'sechenov.cookie-notice.v1'});assert.equal(c3.notice.hidden,true);
 c3.notice.hidden=false;c3.fire('pageshow');assert.equal(c3.notice.hidden,true);
+// A service selection survives full reload; an explicit breadcrumb wins over the older saved service.
+const previousRecord=shared.get('sechenov.home-position.v1');
+let serviceHome=make('index.html',{y:2010});serviceHome.win.SECHENOV_SITE.state.scene=2;
+serviceHome.win.SECHENOV_LIVE_WAVE={state:{service:1}};serviceHome.run(nav);serviceHome.fire('pagehide');
+assert.equal(JSON.parse(shared.get('sechenov.home-position.v1')).service,1);
+let serviceBack=make('index.html',{back:true});serviceBack.win.SECHENOV_LIVE_WAVE={selectService:i=>{serviceBack.win.selectedService=i}};serviceBack.run(nav);serviceBack.win.SECHENOV_NAVIGATION.restore();assert.equal(serviceBack.win.selectedService,1);
+let serviceDetail=make('web-analytics-reporting.html');serviceDetail.run(nav);
+serviceDetail.fire('click',{button:0,target:{closest:()=>({href:'https://medtech.sechenov.ru/index.html#services',hasAttribute:k=>k==='data-home-service',dataset:{homeService:'6'}})}});
+let serviceCrumb=make('index.html#services',{referrer:'https://medtech.sechenov.ru/web-analytics-reporting.html'});serviceCrumb.win.SECHENOV_LIVE_WAVE={selectService:i=>{serviceCrumb.win.selectedService=i}};serviceCrumb.run(nav);
+assert.equal(serviceCrumb.win.SECHENOV_NAVIGATION.initialService,6);serviceCrumb.win.SECHENOV_NAVIGATION.restore();assert.equal(serviceCrumb.win.selectedService,6,'breadcrumb selection wins when a deferred scene restore executes');
+assert.equal(serviceCrumb.scroll().top,2010,'service scene position is preserved');
+shared.delete('sechenov.home-position.v1');
+serviceDetail.fire('click',{button:0,target:{closest:()=>({href:'https://medtech.sechenov.ru/index.html#services',hasAttribute:k=>k==='data-home-service',dataset:{homeService:'6'}})}});
+let serviceDirect=make('index.html#services',{referrer:'https://medtech.sechenov.ru/web-analytics-reporting.html'});serviceDirect.run(nav);assert.equal(serviceDirect.win.SECHENOV_NAVIGATION.initialService,6);assert.equal(serviceDirect.win.SECHENOV_NAVIGATION.returnState,null,'direct service entry does not restore an unrelated scene');
+shared.set('sechenov.home-position.v1',previousRecord);
+console.log('PASS: selected service saved/restored; explicit service breadcrumb overrides older selection; direct service breadcrumb.');
 // Run the actual home-scene startup with controlled font loading and animation frames.
 async function startup({width=1440,slowFonts=false}={}){
  shared.set('sechenov.home-position.v1',JSON.stringify({path:'/index.html',scene:'audiences',y:1374,x:0,width:1440,height:900,offset:374,audience:4}));

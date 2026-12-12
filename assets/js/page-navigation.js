@@ -2,17 +2,20 @@
 (()=>{
  'use strict';
  const key='sechenov.home-position.v1',pendingKey='sechenov.home-return.v1',heroKey='sechenov.home-hero.v1';
+ const serviceKey='sechenov.home-service.v1';
  const root=document.documentElement;
  const isHome=/\/$|\/index\.html$/.test(location.pathname);
  const homePath=new URL('index.html',location.href).pathname;
  const ids=['site','audiences','services','projects','stats','process','contact-scene'];
  const read=()=>{try{const v=JSON.parse(sessionStorage.getItem(key));return v?.path===homePath&&Number.isFinite(v.y)&&v.y>=0&&ids.includes(v.scene)?v:null;}catch{return null;}};
  const homeLink=url=>url.pathname===homePath||url.pathname===homePath.replace(/index\.html$/,'');
- const returnHash=hash=>!hash||['#site','#audiences'].includes(hash);
+ const returnHash=hash=>!hash||['#site','#audiences','#services'].includes(hash);
+ let initialService=null;try{if(isHome){const value=sessionStorage.getItem(serviceKey);if(value!==null&&/^[0-7]$/.test(value))initialService=Number(value);sessionStorage.removeItem(serviceKey);}}catch{}
  let pending=false,heroEntry=false;try{if(isHome){pending=sessionStorage.getItem(pendingKey)==='1';heroEntry=sessionStorage.getItem(heroKey)==='1';sessionStorage.removeItem(pendingKey);sessionStorage.removeItem(heroKey);}}catch{}
  let fromDetail=false;try{const u=new URL(document.referrer);fromDetail=u.origin===location.origin&&!homeLink(u);}catch{}
  const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
- const returnState=isHome&&!heroEntry&&(back||(pending||fromDetail)&&returnHash(location.hash))?read():null;
+ const stored=read();
+ const returnState=isHome&&!heroEntry&&(back||(pending||fromDetail)&&returnHash(location.hash))&&(!location.hash.includes('services')||stored?.scene==='services')?(stored?{...stored,service:initialService??stored.service}:null):null;
  // One owner of scroll restoration prevents the browser and scene code competing.
  try{history.scrollRestoration=isHome&&(returnState||heroEntry)?'manual':'auto';}catch{}
  let restoring=false,releaseTimer=0,revealTimer=0;
@@ -38,7 +41,7 @@
   const bodyFixed=document.body.classList.contains('modal-open');
   const y=bodyFixed?Math.abs(parseFloat(document.body.style.top)||0):scrollY;
   const element=document.getElementById(scene);
-  const record={path:homePath,y,x:scrollX,width:innerWidth,height:innerHeight,scene,offset:y-(element.getBoundingClientRect().top+(bodyFixed?y:scrollY)),audience:state.active};
+  const record={path:homePath,y,x:scrollX,width:innerWidth,height:innerHeight,scene,offset:y-(element.getBoundingClientRect().top+(bodyFixed?y:scrollY)),audience:state.active,service:window.SECHENOV_LIVE_WAVE?.state.service??0};
   try{sessionStorage.setItem(key,JSON.stringify(record));}catch{}
  }
  function restore(record=returnState){
@@ -47,6 +50,7 @@
   const sameSize=record.width===innerWidth&&record.height===innerHeight;
   const top=sameSize?record.y:element.getBoundingClientRect().top+scrollY+record.offset;
   window.SECHENOV_SITE?.selectAudience(record.audience,'restore');
+  if(Number.isInteger(record.service)&&record.service>=0&&record.service<8)window.SECHENOV_LIVE_WAVE?.selectService(record.service,{animate:false,announce:false});
   scrollTo({top:Math.max(0,top),left:record.x||0,behavior:'instant'});
   return true;
  }
@@ -65,6 +69,9 @@
    return;
   }
   if(isHome&&!homeLink(url)&&url.pathname.endsWith('.html'))save();
+  if(!isHome&&homeLink(url)&&url.hash==='#services'&&a.hasAttribute?.('data-home-service')){
+   const service=Number(a.dataset.homeService);if(Number.isInteger(service)&&service>=0&&service<8){try{sessionStorage.setItem(serviceKey,String(service));}catch{}}
+  }
   if(!isHome&&homeLink(url)&&returnHash(url.hash)&&read()){
    try{sessionStorage.setItem(pendingKey,'1');}catch{}
   }
@@ -80,5 +87,5 @@
   conceal();
   requestAnimationFrame(()=>{restore(read());requestAnimationFrame(reveal);});
  });
- window.SECHENOV_NAVIGATION={returnState,restore,reveal};
+ window.SECHENOV_NAVIGATION={returnState,initialService,restore,reveal};
 })();

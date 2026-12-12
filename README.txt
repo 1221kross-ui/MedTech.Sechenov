@@ -1,3 +1,7 @@
+Версия 2.4.0. Новые страницы услуг: README-SERVICES.md.
+Общая пересборка: python3 tools/build_site.py --site-url https://medtech.sechenov.ru
+Полный аудит и пределы проверки: AUDIT-GPT63.md и VALIDATION-SERVICES.json.
+
 Центр цифрового дизайна и коммуникаций в здравоохранении
 Статическая сборка сайта
 
