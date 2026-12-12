@@ -127,10 +127,25 @@ def make_header(source):
     return result
 
 
+def split_heading(value):
+    """Preferred phrase boundaries; CSS lets the phrases reflow on smaller grids."""
+    phrases={
+        'Показатели в контексте вашей задачи':('Показатели', 'в контексте', 'вашей задачи'),
+        'Всё важное для участника в одном месте':('Всё важное', 'для участника', 'в одном месте'),
+        'Клинический центр Сеченовского Университета':('Клинический центр','Сеченовского','Университета'),
+    }
+    if value not in phrases:
+        return esc(value)
+    return ' '.join('<span class="heading-line">'+esc(line)+'</span>' for line in phrases[value])
+
+
 def make_footer(source):
     footer=re.search(r'<footer class="contact-footer">[\s\S]*?</footer>',source).group(0)
     footer=footer.replace('href="#site"','href="index.html#site"')
     brand=re.search(r'<a class="footer-brand"[\s\S]*?</a>',footer).group(0)
+    brand=re.sub(r'<span class="footer-brand-label">.*?</span></span>', 
+                 '<span class="footer-brand-label"><span class="centre-line">Центр цифрового дизайна</span> '
+                 '<span class="centre-line">и коммуникаций в здравоохранении</span></span>',brand,flags=re.S)
     legal=re.search(r'<p class="footer-legal"[\s\S]*?</p>',footer).group(0)
     year=re.search(r'<span class="footer-year"[\s\S]*?</span>',footer).group(0)
     iso=re.search(r'<span class="footer-iso"[\s\S]*?</span>',footer).group(0)
@@ -311,7 +326,7 @@ def generate(root, source_dir, base):
             'nav_contact_link':text_link('НАПИСАТЬ НАМ','#contact','article-nav-contact',True),
             'mailto':'mailto:design@staff.sechenov.ru',
             'solutions':''.join(f'<article class="solution-card">{icon(symbol)}<div><h3>{esc(title)}</h3><p>{esc(text)}</p></div></article>' for symbol,title,text in page['solutions']),
-            'project_name':esc(name),'project_text':esc(desc),'project_type':esc(kind),
+            'project_name':split_heading(name),'project_text':esc(desc),'project_type':esc(kind),
             'project_link':text_link(project['domain'],project['url'],'project-link external-link'),
             'project_visual':project_visual(key,caption),
             'secondary_link':f'<a href="{esc(secondary["url"])}">{esc(secondary["name"])} <span aria-hidden="true">↗</span></a>',

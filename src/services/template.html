@@ -53,9 +53,8 @@
         </nav>
         <section class="aud-hero" aria-labelledby="page-title">
           <div class="aud-hero-copy">
-            <div class="section-band service-id">{{number}} / {{name}}</div>
             <h1 id="page-title">{{h1_markup}}</h1>
-            <p class="aud-lead">{{lead}}</p>
+            <p class="aud-lead">{{lead_start}}<span class="lead-continuation"> {{lead_rest}}</span></p>
             <div class="hero-actions">{{hero_button}}{{solutions_link}}</div>
           </div>
           <figure class="aud-hero-figure">
@@ -74,7 +73,8 @@
     </nav>
     <section class="page-container section solutions grid" id="solutions" aria-labelledby="solutions-heading">
       <div class="section-copy"><div class="section-band" id="tasks">01 / Состав работ</div>
-      <h2 id="solutions-heading">{{solutions_heading}}</h2></div>
+      <h2 id="solutions-heading">{{solutions_heading}}</h2>
+      <p class="scope-intro">{{lead_rest}}</p></div>
       <div class="solution-grid">{{solutions}}</div>
     </section>
     <section class="experience" id="experience" aria-labelledby="experience-heading">
@@ -96,8 +96,8 @@
         </div>
       </div>
     </section>
-    <section class="page-container section approach" id="approach" aria-labelledby="approach-heading">
-      <div class="expertise-panel grid"><div class="approach-art" aria-hidden="true">
+    <section class="section approach" id="approach" aria-labelledby="approach-heading">
+      <div class="approach-art" aria-hidden="true">
           <svg class="approach-lines" viewBox="0 0 1200 700" preserveAspectRatio="none">
             <path d="M-100 510C90 510 130 140 390 170S670 590 900 410 1080 170 1300 240"/>
             <path d="M-100 532C90 532 130 162 390 192S670 612 900 432 1080 192 1300 262"/>
@@ -110,6 +110,7 @@
           <svg class="approach-symbol approach-circle circle-one" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>
           <svg class="approach-symbol approach-circle circle-two" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>
         </div>
+      <div class="page-container expertise-panel grid">
         <div class="expertise-intro">
           <div class="section-band">03 / Как устроена работа</div>
           <h2 id="approach-heading">{{approach_heading}}</h2>
@@ -140,22 +141,23 @@
         <div class="section-band">06 / Связаться с Центром</div>
         <h2 id="contact-heading">{{cta_markup}}</h2>
         <p>{{cta_text}}</p>
-        <div class="contact-actions">{{contact_button}}<a class="contact-email" href="{{mailto}}" target="_blank" rel="noopener">design@staff.sechenov.ru<span aria-hidden="true"> ↗</span></a></div>
-        <details class="contact-brief"><summary>Что указать в письме</summary><ul>{{brief}}</ul></details>
+        <a class="contact-email" href="{{mailto}}" target="_blank" rel="noopener">design@staff.sechenov.ru<span aria-hidden="true"> ↗</span></a>
       </div>
+      <aside class="contact-brief">
+        <h3>Что указать в письме</h3>
+        <ul>{{brief}}</ul>
+      </aside>
     </section>
     </div>
-    <div class="service-directory page-container">
-      <nav class="other grid" aria-labelledby="other-heading">
+    <nav class="service-directory other page-container grid" aria-labelledby="other-heading">
         <div class="other-heading"><h2 id="other-heading">Другие услуги</h2></div>
         <div class="other-links destinations">{{related}}</div>
-      </nav>
-      <nav class="service-audiences grid" aria-labelledby="service-audiences-heading">
+    </nav>
+    <nav class="service-directory service-audiences page-container grid" aria-labelledby="service-audiences-heading">
         <div class="other-heading"><h2 id="service-audiences-heading">Кому мы помогаем</h2></div>
         <div class="destinations">{{audience_links}}</div>
-      </nav>
-    </div>
-    </main>
+    </nav>
+  </main>
     {{footer}}
     <div class="site-cursor-glow" id="site-cursor-glow" aria-hidden="true"></div>
     <canvas class="cursor-trail" id="cursor-trail" aria-hidden="true"></canvas>

@@ -7,7 +7,7 @@ from build_audiences import esc, icon, button, text_link, make_header, make_foot
 from typography import typography
 
 from service_art import illustration
-from build_audiences import destination
+from build_audiences import destination, split_heading
 
 def showcase(page):
     """Screenshots where supplied; editable diagrams elsewhere."""
@@ -48,18 +48,21 @@ def generate(root,base):
         vals={k:esc(v) for k,v in page.items() if isinstance(v,str)}
         def contact_button(label):
             return button(label,'#contact').replace('href="#contact"','href="#contact" data-panel="contact" aria-haspopup="dialog" aria-controls="dialog"')
+        lead_start, lead_rest = page['lead'].split('. ', 1)
         vals.update(
-            service_index=str(index), number=f'{index+1:02}',canonical=canonical,
+            lead_start=esc(lead_start+'.'), lead_rest=esc(lead_rest),
+            service_index=str(index), canonical=canonical,
             og_image=base+'/assets/images/services/'+page['slug']+'-og.png',
             h1_markup=esc(page['h1']).replace(esc(page['accent']),'<span>'+esc(page['accent'])+'</span>'),
             header=make_header(home),footer=make_footer(home),
             cta_markup=esc(page['cta_heading']).replace('вашу задачу','<span>вашу задачу</span>'),
-            hero_button=contact_button('ОБСУДИТЬ ПРОЕКТ'), contact_button=contact_button('НАПИСАТЬ НАМ'),
+            hero_button=contact_button('ОБСУДИТЬ ПРОЕКТ'),
             solutions_link=text_link('Что входит в работу','#solutions'),
             nav_contact_link=text_link('НАПИСАТЬ НАМ','#contact','article-nav-contact',True),
             mailto='mailto:design@staff.sechenov.ru',
             solutions=''.join(f'<article class="solution-card">{icon(i)}<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></article>' for i,t,d in page['solutions']),
-            project_name=esc(project[1]), project_text=esc(project[2]), project_type=esc(project[3]),
+            solutions_heading=split_heading(page["solutions_heading"]),
+            project_name=split_heading(project[1]), project_text=esc(project[2]), project_type=esc(project[3]),
             project_link=text_link(PROJECTS[project[0]]['domain'],PROJECTS[project[0]]['url'],'project-link external-link') if project[0]!='scheme' else '',
             project_visual=showcase(page),
             secondary_link=f'<a href="{secondary["url"]}" class="external-link">{esc(secondary["name"])} <span aria-hidden="true">↗</span></a>',

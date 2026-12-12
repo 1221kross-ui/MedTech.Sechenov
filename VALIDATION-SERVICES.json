@@ -1,5 +1,5 @@
 {
-  "version": "2.4.1",
+  "version": "2.4.2",
   "status": "passed",
   "html_documents": 16,
   "service_pages": 8,
@@ -16,9 +16,12 @@
     "02 manual selection markup",
     "8 desktop service links in display order",
     "30 cross-links between audiences",
-    "competencies targets in all page headers"
+    "competencies targets in all page headers",
+    "14 two-line footer signatures and open email briefs",
+    "8 separate service and audience directories",
+    "service hero without duplicate eyebrow"
   ],
-  "browser_rendering": "Separate manual and browser checks: QA-2.4.1.md",
+  "browser_rendering": "Separate manual and browser checks: QA-2.4.2.md",
   "limits": [
     "No Safari/Firefox device testing",
     "No live indexing or search-query frequency measurements"

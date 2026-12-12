@@ -20,6 +20,14 @@ function page(path='medical-organizations.html',reduce=false){
 }
 async function loaded(p){p.fire('DOMContentLoaded');await new Promise(setImmediate);p.frame();p.frame();}
 (async()=>{
+ const themed=page('ai-automation.html');
+ let finishArtwork;
+ const decoding=new Promise(resolve=>{finishArtwork=resolve;});
+ themed.window.SECHENOV_THEME={ready:()=>decoding};
+ await loaded(themed);
+ assert(themed.classes.has('page-enter-pending'),'wait for the selected illustration before fading in');
+ finishArtwork();await new Promise(setImmediate);themed.frame();themed.frame();
+ assert(themed.classes.has('page-entering'),'start the fade after decoding');
  const detail=page();assert(detail.classes.has('page-enter-pending'));
  await loaded(detail);assert(!detail.classes.has('page-enter-pending'));assert(detail.classes.has('page-entering'));
  detail.time(220);assert(!detail.classes.has('page-entering'));
@@ -40,5 +48,5 @@ async function loaded(p){p.fire('DOMContentLoaded');await new Promise(setImmedia
  const reduced=page('medical-organizations.html',true);assert(!reduced.classes.has('page-enter-pending'));await loaded(reduced);assert(!reduced.classes.has('page-entering'));
  assert(reduced.click('science-education.html'));assert.equal(reduced.assigned.length,1);assert(!reduced.classes.has('page-leaving'));
  const switching=page();switching.click('science-education.html');switching.preference.matches=true;switching.preference.change();assert.equal(switching.assigned.length,1);switching.time(180);assert.equal(switching.assigned.length,1);
- console.log('PASS: document navigation, 180 ms exit, one destination, anchors, external links, mail, popup actions, modified clicks, cached pages, home readiness, fail-open and reduced motion.');
+ console.log('PASS: themed artwork readiness, document navigation, 180 ms exit, one destination, anchors, external links, mail, popup actions, modified clicks, cached pages, home readiness, fail-open and reduced motion.');
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -42,3 +42,21 @@
  .contact-footer .footer-brand[data-brand-lockup]{gap:10px}
  .contact-footer [data-brand-lockup] .footer-logo{width:96px}
 }
+
+/* Interior pages use the two lines of the desktop header. */
+.audience-footer-shell .contact-footer [data-brand-lockup] .footer-brand-label{
+ max-width:none;flex:none;display:block
+}
+.audience-footer-shell .footer-brand-label .centre-line{display:block;white-space:nowrap}
+@media(min-width:701px) and (max-width:1100px){
+ .audience-footer-shell .revised-footer .footer-brand{grid-column:1/9;gap:16px}
+}
+@media(min-width:701px) and (max-width:850px){
+ .audience-footer-shell .contact-footer [data-brand-lockup] .footer-logo{width:144px}
+}
+@media(max-width:600px){
+ .audience-footer-shell .contact-footer [data-brand-lockup] .footer-brand-label{font-size:clamp(9.4px,2.68vw,12px)}
+ .audience-footer-shell .contact-footer [data-brand-lockup] .footer-logo{width:clamp(86px,26vw,124px)}
+ .audience-footer-shell .contact-footer .footer-brand[data-brand-lockup]{gap:clamp(8px,2.6vw,14px)}
+ .audience-footer-shell .contact-footer [data-brand-lockup] .footer-brand-separator{height:30px}
+}

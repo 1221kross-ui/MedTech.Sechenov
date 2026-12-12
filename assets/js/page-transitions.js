@@ -36,8 +36,9 @@
  function ready(){
   if(isHome)return; // The home scene controller reveals only after positioning the scene.
   const fonts=document.fonts?.ready||Promise.resolve();
+  const images=window.SECHENOV_THEME?.ready?.()||Promise.resolve();
   let timeout;
-  Promise.race([fonts,new Promise(resolve=>{timeout=setTimeout(resolve,1000);})]).then(()=>{
+  Promise.race([Promise.all([fonts,images]),new Promise(resolve=>{timeout=setTimeout(resolve,1000);})]).then(()=>{
    clearTimeout(timeout);requestAnimationFrame(()=>requestAnimationFrame(reveal));
   });
  }
@@ -49,7 +50,8 @@
  });
  window.addEventListener('pageshow',event=>{
   if(!event.persisted||isHome)return;
-  requestAnimationFrame(()=>requestAnimationFrame(reveal));
+  if(window.SECHENOV_THEME?.ready)ready();
+  else requestAnimationFrame(()=>requestAnimationFrame(reveal));
  });
  reduced.addEventListener('change',()=>{
   if(!reduced.matches)return;
