@@ -7,7 +7,7 @@ from typography import typography
 ROOT=Path(__file__).resolve().parents[1]
 CSS_FILES=['base.css','audiences-and-services.css','themes-and-layout.css','projects-process-stats.css','responsive-and-interactions.css']
 TOKENS={'--brand','--bg','--accent','--white','--muted','--line','--sans','--mono','--margin','--gap','--cols','--step','--surface','color-scheme'}
-SHELL=re.compile(r'(?<![\w-])(?:\.(?:site-header|brand-lockup|brand-link|brand-logo|brand-separator|centre-name|centre-line|centre-break|site-nav|theme-toggle|theme-moon|theme-sun|mobile-header-actions|mobile-theme-toggle|menu-button|cut-button|button-shape|button-label|button-arrow|text-link|detail-button|dialog|dialog-inner|dialog-close|dialog-note|dialog-privacy|menu-list|menu-contact-button|modal-open|contact-footer|footer-brand|footer-logo|footer-brand-label|footer-meta|footer-legal|footer-year|footer-iso|privacy-link|site-cursor-glow|cursor-ring|cursor-trail|eyebrow)\b|#dialog\b)')
+SHELL=re.compile(r'(?<![\w-])(?:\.(?:site-header|brand-lockup|brand-link|brand-logo|brand-separator|centre-name|centre-line|centre-break|site-nav|theme-toggle|theme-moon|theme-sun|mobile-header-actions|mobile-theme-toggle|menu-button|cut-button|button-shape|button-label|button-arrow|text-link|detail-button|dialog|dialog-inner|dialog-close|dialog-note|dialog-privacy|contact-email|menu-list|menu-contact-button|modal-open|contact-footer|footer-brand|footer-logo|footer-brand-label|footer-meta|footer-legal|footer-year|footer-iso|privacy-link|site-cursor-glow|cursor-ring|cursor-trail|eyebrow)\b|#dialog\b)')
 
 def split_selectors(text):
     out=[];depth=0;quote='';start=0
@@ -56,6 +56,8 @@ def select(css):
                 if declarations:out.append(selector+'{'+ ';'.join(declarations)+'}')
                 continue
             if not SHELL.search(selector):continue
+            # Base email typography belongs to the panel, not audience contact sections.
+            if selector == ".contact-email":selector=".dialog .contact-email"
             # Header, footer, controls and dialogs remain independent of other home-page scenes.
             if any(x in selector for x in ['#services','#projects','#process','.hero-copy','.utility','#info-button']):continue
             if '#contact-scene' in selector:

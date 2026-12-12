@@ -15,7 +15,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.motion-ready .reveal-item:not(.is-visible){opacity:1;transform:none;filter:none}.aud-hero-image{will-change:auto}}
 /* First-screen navigation and links follow the approved homepage typography. */
 .breadcrumbs.eyebrow{align-items:flex-start;margin:0;padding-top:24px;font:400 11px/1.8 var(--mono);letter-spacing:.08em;text-transform:none;color:var(--muted)}
-.breadcrumbs.eyebrow:before{width:8px;height:8px;border-radius:50%;background:#dbff73;margin-top:calc(.9em - 4px)}
+.breadcrumbs.eyebrow:before{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:calc(.9em - 4px)}
 .breadcrumbs ol{align-items:baseline;row-gap:4px}
 .breadcrumbs li{line-height:inherit}
 .hero-actions>.text-link{flex-shrink:0}
@@ -396,3 +396,11 @@ summary:hover,details[open] summary{color:var(--accent)}
 @media(max-width:370px){.cookie-notice{gap:10px;padding:12px;font-size:13px}.cookie-notice .cut-button{padding:0 13px}}
 
 @media(min-width:901px){.illustration-stage{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}}
+
+/* Compact phone navigation and broad decorative curves. */
+@media(max-width:850px){
+ .aud-hero .hero-actions>.text-link{align-self:center;margin-inline:auto;justify-content:center}
+}
+@media(max-width:700px){
+ .approach-lines{position:absolute;inset:0 auto 0 -70%;width:240%;max-width:none;height:100%}
+}

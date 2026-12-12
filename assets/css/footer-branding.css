@@ -1,0 +1,44 @@
+/* Header-style identity, shared by the homepage, audiences and 404 footer. */
+.contact-footer .footer-brand[data-brand-lockup]{
+ display:flex;flex-direction:row;align-items:center;gap:24px;
+ width:max-content;max-width:100%;min-width:0;
+}
+.contact-footer [data-brand-lockup] .footer-logo{
+ display:block;flex:0 0 auto;width:clamp(200px,13.4vw,256px);height:auto;max-width:none;
+}
+.contact-footer [data-brand-lockup] .footer-brand-separator{
+ display:block;flex:0 0 1px;width:1px;height:36px;background:var(--line);
+}
+.contact-footer [data-brand-lockup] .footer-brand-label{
+ display:grid;flex:0 1 auto;min-width:0;max-width:300px;margin:0;
+ font:500 clamp(13px,.83vw,16px)/1.2 var(--sans);letter-spacing:-.02em;color:#4c5060;
+}
+.contact-footer [data-brand-lockup] .centre-line{display:block}
+:root[data-theme=dark] .contact-footer [data-brand-lockup] .footer-brand-label{color:#f3f0ff}
+@media(max-width:1400px){
+ .contact-footer .footer-brand[data-brand-lockup]{gap:20px}
+ .contact-footer [data-brand-lockup] .footer-logo{width:190px}
+ .contact-footer [data-brand-lockup] .footer-brand-label{font-size:12px}
+}
+@media(max-width:1100px){
+ .contact-footer [data-brand-lockup] .footer-logo{width:180px}
+ .contact-footer [data-brand-lockup] .footer-brand-label{font-size:13px;max-width:275px}
+}
+@media(max-width:850px){
+ .contact-footer .footer-brand[data-brand-lockup]{gap:16px}
+ .contact-footer [data-brand-lockup] .footer-logo{width:160px}
+ .contact-footer [data-brand-lockup] .footer-brand-label{font-size:11px;max-width:240px}
+}
+@media(max-width:600px){
+ .contact-footer .footer-brand[data-brand-lockup]{gap:12px;flex-direction:row;align-items:center}
+ .contact-footer [data-brand-lockup] .footer-logo{width:104px}
+ .contact-footer [data-brand-lockup] .footer-brand-separator{height:38px}
+ .contact-footer [data-brand-lockup] .footer-brand-label{
+  font-size:9.2px;font-weight:400;line-height:1.35;max-width:none;
+ }
+ .contact-footer [data-brand-lockup] .centre-line{white-space:nowrap}
+}
+@media(max-width:360px){
+ .contact-footer .footer-brand[data-brand-lockup]{gap:10px}
+ .contact-footer [data-brand-lockup] .footer-logo{width:96px}
+}

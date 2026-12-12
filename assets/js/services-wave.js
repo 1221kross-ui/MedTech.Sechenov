@@ -212,7 +212,9 @@
      [[w*1.08,h*.04],[w*.51,h*.08],[w*.61,h*1.31],[w*.98,h*.83]],
      [[-w*.12,h*.9],[w*.44,-h*.3],[w*.77,h*1.53],[w*1.12,h*.57]]
    ];
-   paths.forEach((p,i)=>drawOrbit(p,i%2?window.SECHENOV_THEME.color("#8d98c75e","#6d42c172"):window.SECHENOV_THEME.color("#adb8da65","#65408c43"),flow+i*.19,i===3||i===4));
+   // Widen only the background paths; ECG and service nodes retain measured coordinates.
+   const orbitPaths=mobile.matches?paths.map(path=>path.map(([px,py])=>[w*.5+(px-w*.5)*1.8,py])):paths;
+   orbitPaths.forEach((p,i)=>drawOrbit(p,i%2?window.SECHENOV_THEME.color("#8d98c75e","#6d42c172"):window.SECHENOV_THEME.color("#adb8da65","#65408c43"),flow+i*.19,i===3||i===4));
    ctx.save();
    if(!reduced.matches&&now-entryTime<1350){const p=Math.min(1,(now-entryTime)/1350);ctx.beginPath();ctx.rect(0,0,w*(1-Math.pow(1-p,3)),h);ctx.clip()}
    for(let lane=(mobile.matches?-2:-5);lane<=(mobile.matches?2:5);lane++){

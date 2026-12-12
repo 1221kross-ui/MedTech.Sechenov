@@ -683,3 +683,9 @@ body{background:#fff;color:var(--white)}
  .competencies .skills-label{grid-column:1/-1;grid-row:auto;font-size:10px;margin-bottom:2px;padding-top:0}
  .competencies .skill-link:nth-of-type(n){grid-column:span 2;grid-row:auto;max-width:100%;white-space:normal;gap:8px;font-size:10px}
 }
+
+/* Contact-panel paragraph rhythm matches the homepage after the audience text reset. */
+#dialog[data-kind=contact] #dialog-content>p:not([class]){margin:1em 0;text-wrap:wrap}
+
+/* Top-layer panel spans the viewport even when the document reserves a scrollbar. */
+#dialog[data-kind=contact]{width:100vw}
