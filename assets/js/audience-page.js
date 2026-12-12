@@ -6,7 +6,7 @@
   syncArt();
   window.addEventListener('sechenov-theme-change',syncArt);
   const motion=matchMedia('(prefers-reduced-motion:reduce)');
-  const revealItems=[...document.querySelectorAll('.service-audiences,.solutions>.section-band,.solutions>h2,.solution-card,.case-copy,.case-visual,.case-extra,.expertise-panel,.section-copy,.timeline>li,.faq-list>details,.contact-copy,.contact-brief,.other-heading,.other-links>a')];
+  const revealItems=[...document.querySelectorAll('.service-audiences,.solutions>.section-band,.solutions>h2,.solution-card,.case-copy,.case-visual,.case-extra,.expertise-panel,.section-copy,.editorial .timeline>li,body:not(.editorial) .timeline,.faq-list>details,.contact-copy,.contact-brief,.other-heading,.destinations>a')];
   if(!motion.matches&&'IntersectionObserver' in window){
     revealItems.forEach(element=>{
       element.classList.add('reveal-item');

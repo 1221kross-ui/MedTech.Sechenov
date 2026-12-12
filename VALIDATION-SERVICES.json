@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.4.1",
   "status": "passed",
   "html_documents": 16,
   "service_pages": 8,
@@ -13,22 +13,14 @@
     "SVG XML parse",
     "JavaScript syntax",
     "8 service destinations and crawlable hero links",
-    "02 rollback markup"
+    "02 manual selection markup",
+    "8 desktop service links in display order",
+    "30 cross-links between audiences",
+    "competencies targets in all page headers"
   ],
-  "browser_rendering": "not performed: browser automation unavailable in this session",
+  "browser_rendering": "Separate manual and browser checks: QA-2.4.1.md",
   "limits": [
-    "No computed-layout or overlap measurements in browser",
     "No Safari/Firefox device testing",
     "No live indexing or search-query frequency measurements"
-  ],
-  "logic_tests": {
-    "test_navigation_preferences.cjs": "passed: VM navigation and controlled startup at 1440, 768, 390 with font-delay scenario",
-    "test_page_transitions.cjs": "passed: 180ms transitions, modified clicks, reduced motion",
-    "test_service_selection.cjs": "passed: one active keyboard entry, matching content and href for all eight services"
-  },
-  "rollback_2_3_8": {
-    "assets/js/audiences-and-scenes.js": "a8cdde71bb14887b8f6804197ca948ffa5ec17985b649ccfe70eacb8e337814f",
-    "assets/css/themes-and-layout.css": "7146e8d72019343c4ec6f5f8d282b6140262e0edc155218d5d0419a56980e6d6"
-  },
-  "release_date": "2026-12-12"
+  ]
 }

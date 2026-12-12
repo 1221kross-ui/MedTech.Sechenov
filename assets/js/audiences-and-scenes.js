@@ -5,7 +5,7 @@
  const reduce=reduced,localDialog=document.getElementById('dialog');
  const sceneIds=['site','audiences','services','projects','stats','process','contact-scene'],sceneNames=['Первый экран','Кому мы помогаем','Услуги Центра','Избранные проекты','Центр в цифрах','Как мы работаем','Контакт'];
  const returnState=window.SECHENOV_NAVIGATION?.returnState;
- const initialScene=Math.max(0,sceneIds.indexOf(returnState?.scene||location.hash.slice(1)));
+ let initialScene=Math.max(0,sceneIds.indexOf(returnState?.scene||location.hash.slice(1)));
  const cut=(v,a,b)=>Math.max(a,Math.min(b,v));
  let active=0,mode=innerWidth>=901?'pages':'standard',lastSceneIndex=initialScene;
  let wheelAmount=0,lastWheelAt=0,pageLockUntil=0;
@@ -22,6 +22,7 @@
   if(changed&&source==='manual')document.getElementById('audience-live').textContent=data[index].title+'. '+data[index].summary;
  }
  function navigate(index,instant=false){
+  if(!window.sechenovReady)initialScene=index;
   const el=document.getElementById(sceneIds[index]),behavior=instant||reduce.matches?'instant':'smooth';
   scrollTo({top:el.getBoundingClientRect().top+scrollY,left:0,behavior});
  }

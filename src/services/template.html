@@ -42,7 +42,7 @@
 <script src="assets/js/page-transitions.js"></script>
 <link rel="stylesheet" href="assets/css/footer-branding.css">
 </head>
-<body class="audience-page">
+<body class="audience-page editorial">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   {{header}}
   <main id="main">
@@ -53,6 +53,7 @@
         </nav>
         <section class="aud-hero" aria-labelledby="page-title">
           <div class="aud-hero-copy">
+            <div class="section-band service-id">{{number}} / {{name}}</div>
             <h1 id="page-title">{{h1_markup}}</h1>
             <p class="aud-lead">{{lead}}</p>
             <div class="hero-actions">{{hero_button}}{{solutions_link}}</div>
@@ -71,17 +72,17 @@
         {{nav_contact_link}}
       </div>
     </nav>
-    <section class="page-container section solutions" id="solutions" aria-labelledby="solutions-heading">
-      <div class="section-band" id="tasks">01 / Состав работ</div>
-      <h2 id="solutions-heading">{{solutions_heading}}</h2>
-      <div class="solution-grid grid">{{solutions}}</div>
+    <section class="page-container section solutions grid" id="solutions" aria-labelledby="solutions-heading">
+      <div class="section-copy"><div class="section-band" id="tasks">01 / Состав работ</div>
+      <h2 id="solutions-heading">{{solutions_heading}}</h2></div>
+      <div class="solution-grid">{{solutions}}</div>
     </section>
     <section class="experience" id="experience" aria-labelledby="experience-heading">
       <div class="page-container section">
-        <div class="section-band">02 / {{experience_label}}</div>
+        
         <div class="case-grid grid">
           <div class="case-copy">
-            <p class="case-label">{{project_type}}</p>
+            <div class="section-band">02 / {{experience_label}}</div>
             <h2 id="experience-heading">{{project_name}}</h2>
             <p class="case-description">{{project_text}}</p>
             {{project_link}}
@@ -120,38 +121,40 @@
     </section>
     <section class="page-container section grid process" id="process" aria-labelledby="process-heading">
       <div class="section-copy">
-        <div class="section-band">04 / Что вы получите</div>
+        <div class="section-band">04 / Результат</div>
         <h2 id="process-heading">Что вы получите</h2>
         <p>{{deliverable_intro}}</p>
       </div>
       <ol class="timeline">{{process}}</ol>
     </section>
-    <section class="page-container section grid faq-section" id="questions" aria-labelledby="questions-heading">
+    <div class="page-container section final-spread grid">
+    <section class="faq-section" id="questions" aria-labelledby="questions-heading">
       <div class="section-copy">
         <div class="section-band">05 / Вопросы</div>
         <h2 id="questions-heading">Перед стартом</h2>
       </div>
       <div class="faq-list">{{faq}}</div>
     </section>
-    <section class="page-container service-audiences" aria-labelledby="service-audiences-heading"><div class="section-band">Для кого</div><h2 id="service-audiences-heading">Где полезно это направление</h2><div class="service-audience-links">{{audience_links}}</div></section>
     <section class="aud-contact" id="contact" aria-labelledby="contact-heading">
-      <div class="section page-container grid">
-        <div class="contact-copy">
-          <div class="section-band">06 / Связаться с Центром</div>
-          <h2 id="contact-heading">{{cta_heading}}</h2>
-          <p>{{cta_text}}</p>
-          <a class="contact-email" href="{{mailto}}">design@staff.sechenov.ru</a>
-        </div>
-        <aside class="contact-brief">
-          <h3>Что указать в письме</h3>
-          <ul>{{brief}}</ul>
-        </aside>
+      <div class="contact-copy">
+        <div class="section-band">06 / Связаться с Центром</div>
+        <h2 id="contact-heading">{{cta_markup}}</h2>
+        <p>{{cta_text}}</p>
+        <div class="contact-actions">{{contact_button}}<a class="contact-email" href="{{mailto}}" target="_blank" rel="noopener">design@staff.sechenov.ru<span aria-hidden="true"> ↗</span></a></div>
+        <details class="contact-brief"><summary>Что указать в письме</summary><ul>{{brief}}</ul></details>
       </div>
     </section>
-    <nav class="other page-container audience-directory" aria-labelledby="other-heading">
-      <div class="other-heading"><div class="section-band">Другие услуги</div><h2 id="other-heading">Связанные<br> направления</h2></div>
-      <div class="other-links">{{related}}</div>
-    </nav>
+    </div>
+    <div class="service-directory page-container">
+      <nav class="other grid" aria-labelledby="other-heading">
+        <div class="other-heading"><h2 id="other-heading">Другие услуги</h2></div>
+        <div class="other-links destinations">{{related}}</div>
+      </nav>
+      <nav class="service-audiences grid" aria-labelledby="service-audiences-heading">
+        <div class="other-heading"><h2 id="service-audiences-heading">Кому мы помогаем</h2></div>
+        <div class="destinations">{{audience_links}}</div>
+      </nav>
+    </div>
     </main>
     {{footer}}
     <div class="site-cursor-glow" id="site-cursor-glow" aria-hidden="true"></div>

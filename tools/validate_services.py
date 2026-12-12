@@ -51,8 +51,17 @@ check([s['id'] for s in services]==[s['key'] for s in pages],'Service order')
 check([s['page'] for s in services]==slugs,'Service destinations')
 home=(ROOT/'index.html').read_text();check('topic-teaser-content' not in home,'02 rollback markup')
 for i,slug in enumerate(slugs):check(any(a.get('data-expertise-service')==str(i) and a.get('href')==slug for t,a in docs['index.html'].tags),'Expertise links')
+wave_links=[(a['data-service'],a.get('href')) for t,a in docs['index.html'].tags if t=='a' and 'service-label' in a.get('class','').split()]
+check(wave_links==[(str(i),slug) for i,slug in enumerate(slugs)],'Desktop service links and order')
+audiences={p['slug']+'.html' for p in json.loads((ROOT/'src/audiences/content.json').read_text())}
+for name,d in docs.items():
+ links=[a.get('href','') for t,a in d.tags if t=='a' and a.get('data-site-scene')=='audiences']
+ check(links and all(h in ['#audiences','index.html#audiences','/#audiences'] for h in links),f'Competencies target {name}')
+ if name in audiences:
+  cells=[a['href'] for t,a in d.tags if t=='a' and 'destination' in a.get('class','').split()]
+  check(len(cells)==5 and set(cells)==audiences-{name},f'Other audiences {name}')
 for p in pages:
  for theme in ['light','dark']:check((ROOT/f'assets/images/services/{p["slug"]}-{theme}.svg').exists(),'Art')
  check((ROOT/f'assets/images/services/{p["slug"]}-og.png').exists(),'OG')
-report={'version':'2.4.0','status':'passed','html_documents':len(files),'service_pages':8,'indexable_urls':len(urls),'themes_with_art':2,'checks':['local paths and hash anchors','unique H1, ids, title and description','ARIA references','JSON-LD parse','SVG XML parse','JavaScript syntax','8 service destinations and crawlable hero links','02 rollback markup'],'browser_rendering':'not performed: browser automation unavailable in this session','limits':['No computed-layout or overlap measurements in browser','No Safari/Firefox device testing','No live indexing or search-query frequency measurements']}
+report={'version':'2.4.1','status':'passed','html_documents':len(files),'service_pages':8,'indexable_urls':len(urls),'themes_with_art':2,'checks':['local paths and hash anchors','unique H1, ids, title and description','ARIA references','JSON-LD parse','SVG XML parse','JavaScript syntax','8 service destinations and crawlable hero links','02 manual selection markup','8 desktop service links in display order','30 cross-links between audiences','competencies targets in all page headers'],'browser_rendering':'Separate manual and browser checks: QA-2.4.1.md','limits':['No Safari/Firefox device testing','No live indexing or search-query frequency measurements']}
 (ROOT/'VALIDATION-SERVICES.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False))

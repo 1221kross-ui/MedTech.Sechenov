@@ -212,3 +212,12 @@
  #projects .project-site-link:is(:hover,:focus-visible){transform:translateY(-2px)}
  #projects .project-site-link:active{transform:translateY(0)}
 }
+
+/* Desktop names are direct links. The ECG nodes remain preview controls. */
+#services .service-map a.service-label{text-decoration:none;cursor:pointer}
+#services .service-map a.service-label:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+@media(min-width:901px){
+ #services .service-label .service-index::after{content:'→';font:400 18px/0 var(--sans);opacity:0;transform:translateX(-5px);color:var(--accent);transition:transform .22s,opacity .22s}
+ #services .service-label:is(:hover,:focus-visible) .service-index::after{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){#services .service-label .service-index::after{transition:none}}

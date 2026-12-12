@@ -72,6 +72,20 @@ ICONS = {
 def icon(key):
     return f'<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[key]}"/></svg>'
 
+def destination(page):
+    """Keep the arrow attached to the last word even in a two-line cell."""
+    name = page.get('audience') or page['name']
+    first, space, last = name.rpartition(' ')
+    symbol = {'clinics':'hospital','education':'book','state':'doc','medtech':'monitor',
+              'communities':'people','pharma':'lab'}.get(page['key'])
+    if not symbol:
+        symbol=page['solutions'][0][0]
+    return (f'<a class="destination" href="{esc(page["slug"])}.html">{icon(symbol)}'
+            f'<span>{esc(first+space)}<span class="destination-end">{esc(last)}'
+            '<svg aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10h21m-7-7 7 7-7 7"/></svg>'
+            '</span></span></a>')
+
+
 def project_visual(key, caption):
     if key=='clinic':
         return ('<figure class="case-visual clinic-shot"><div class="mockup"><img src="assets/images/clinic-desktop.png" '
@@ -307,7 +321,7 @@ def generate(root, source_dir, base):
             'process':''.join(f'<li><h3>{esc(t)}</h3><p>{esc(p)}</p></li>' for t,p in page['process']),
             'faq':''.join(f'<details><summary>{esc(q)}</summary><div class="faq-answer"><p>{esc(a)}</p></div></details>' for q,a in faq),
             'brief':''.join(f'<li>{esc(t)}</li>' for t in page['brief']),
-            'related':''.join(f'<a href="{esc(p["slug"])}.html">{esc(p["audience"])}</a>' for p in pages if p!=page),
+            'related':''.join(destination(p) for p in pages if p!=page),
             'structured_data':structured(page,base),
         })
         result = re.sub(r'\{\{([a-z0-9_]+)\}\}', lambda m:vals[m.group(1)], template)

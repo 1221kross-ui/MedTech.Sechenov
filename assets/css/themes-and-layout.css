@@ -76,9 +76,9 @@ body{background:#fff;color:var(--white)}
 #services .service-index,#services .wave-node:after{color:#666d85}
 #services .service-index i{background:#7e87a34d}
 #services .service-title{color:transparent;-webkit-text-stroke:.8px #545d79;filter:none;text-shadow:none}
-#services .service-label[aria-pressed=true] .service-title{color:#21108e;-webkit-text-stroke-color:transparent;filter:none}
+#services .service-label[data-active=true] .service-title{color:#21108e;-webkit-text-stroke-color:transparent;filter:none}
 #services .service-label:hover .service-title,#services .service-label:focus-visible .service-title{color:#21108e;-webkit-text-stroke-color:transparent}
-#services .service-label[aria-pressed=true] .service-index i{background:#21108e70}
+#services .service-label[data-active=true] .service-index i{background:#21108e70}
 #services #focus-title{color:#21108e}
 #services #focus-summary{color:#535a69}
 #services .cut-button{--button-bg:#21108e;--button-fg:#fff;color:#fff}
@@ -116,7 +116,7 @@ body{background:#fff;color:var(--white)}
 @media(max-width:900px){
  #services .service-map .service-title{color:#454c60;-webkit-text-stroke:0}
  #services .service-map .service-label:hover .service-title{color:#21108e;-webkit-text-stroke:0}
- #services .service-map .service-label[aria-pressed=true] .service-title{color:#21108e}
+ #services .service-map .service-label[data-active=true] .service-title{color:#21108e}
  #services .service-map{scrollbar-color:#21108e55 transparent}
 }
 @media(max-width:600px){
@@ -549,9 +549,9 @@ body{background:#fff;color:var(--white)}
 :root[data-theme=dark] #services .service-index{color:#b5a0d5}
 :root[data-theme=dark] #services .service-index i,:root[data-theme=dark] #services .focus-index i{background:#b5a0d57d}
 :root[data-theme=dark] #services .service-title{color:transparent;-webkit-text-stroke:.8px #b8a3dc}
-:root[data-theme=dark] #services .service-label[aria-pressed=true] .service-index{color:var(--lime)}
-:root[data-theme=dark] #services .service-label[aria-pressed=true] .service-index i{background:#dbff7380}
-:root[data-theme=dark] #services .service-label[aria-pressed=true] .service-title{color:var(--lime);-webkit-text-stroke-color:transparent;filter:drop-shadow(0 0 18px #dbff7315)}
+:root[data-theme=dark] #services .service-label[data-active=true] .service-index{color:var(--lime)}
+:root[data-theme=dark] #services .service-label[data-active=true] .service-index i{background:#dbff7380}
+:root[data-theme=dark] #services .service-label[data-active=true] .service-title{color:var(--lime);-webkit-text-stroke-color:transparent;filter:drop-shadow(0 0 18px #dbff7315)}
 :root[data-theme=dark] #services .service-label:hover .service-title,:root[data-theme=dark] #services .service-label:focus-visible .service-title{-webkit-text-stroke-color:var(--lime)}
 :root[data-theme=dark] #services .focus-index{color:var(--lime)}
 :root[data-theme=dark] #services .focus-index i{background:#dbff7377}
@@ -587,10 +587,10 @@ body{background:#fff;color:var(--white)}
 :root[data-theme=dark] #services .section-top{color:#b1a3d3}
 @media(max-width:900px){:root[data-theme=dark] #services .service-map{scrollbar-color:#dbff7350 transparent}
 :root[data-theme=dark] #services .service-map .service-label{border-bottom-color:transparent}
-:root[data-theme=dark] #services .service-map .service-label[aria-pressed=true]{border-bottom-color:var(--accent)}
-:root[data-theme=dark] #services .service-map .service-label[aria-pressed=true] .service-title{color:var(--accent);-webkit-text-stroke-color:transparent}
+:root[data-theme=dark] #services .service-map .service-label[data-active=true]{border-bottom-color:var(--accent)}
+:root[data-theme=dark] #services .service-map .service-label[data-active=true] .service-title{color:var(--accent);-webkit-text-stroke-color:transparent}
 :root[data-theme=dark] #services .service-map .service-label:hover .service-title{color:#f3f0ff;-webkit-text-stroke-color:transparent}
-:root[data-theme=dark] #services .service-map .service-label[aria-pressed=true]:hover .service-title{color:var(--accent)}}
+:root[data-theme=dark] #services .service-map .service-label[data-active=true]:hover .service-title{color:var(--accent)}}
 
 
 @media(max-width:900px){:root[data-theme=dark] #services .swipe-hint{border-color:#dbff7328;background:#110c24cc;color:#baa6d9}
@@ -622,7 +622,7 @@ body{background:#fff;color:var(--white)}
 :root[data-theme=dark] #services #focus-summary{color:#c8b8dc}
 :root[data-theme=dark] #services .cut-button{--button-bg:#dbff73;--button-fg:#21108e;color:#21108e}
 :root[data-theme=dark] #services .service-map .service-title{color:transparent;-webkit-text-stroke:.8px #d4c3ed}
-:root[data-theme=dark] #services .service-map .service-label[aria-pressed=true] .service-title,:root[data-theme=dark] #services .service-map .service-label:hover .service-title{color:#dbff73;-webkit-text-stroke-color:transparent}
+:root[data-theme=dark] #services .service-map .service-label[data-active=true] .service-title,:root[data-theme=dark] #services .service-map .service-label:hover .service-title{color:#dbff73;-webkit-text-stroke-color:transparent}
 :root[data-theme=dark] .medical-icon,:root[data-theme=dark] #services .wave-medical-icon,:root[data-theme=dark] .contact-art{color:#c4a2ff}
 :root[data-theme=dark] .medical-icon svg [fill="#fff"],:root[data-theme=dark] .wave-medical-icon svg [fill="#fff"],:root[data-theme=dark] .contact-medical svg [fill="#fff"],:root[data-theme=dark] .contact-medical svg [fill="#f5f3ff"]{fill:#211633}
 :root[data-theme=dark] .medical-icon svg [stroke="#fff"]{stroke:#211633}
@@ -632,7 +632,7 @@ body{background:#fff;color:var(--white)}
 :root[data-theme=dark] .footer-brand,:root[data-theme=dark] .footer-meta,:root[data-theme=dark] #contact-scene .footer-legal{color:#b0a5c7}
 @media(max-width:900px){
  :root[data-theme=dark] #services .service-map .service-title{color:#d2c4e7;-webkit-text-stroke:0}
- :root[data-theme=dark] #services .service-map .service-label[aria-pressed=true] .service-title{color:#dbff73}
+ :root[data-theme=dark] #services .service-map .service-label[data-active=true] .service-title{color:#dbff73}
  :root[data-theme=dark] #services .service-map{scrollbar-color:#dbff7366 transparent}
 }
 

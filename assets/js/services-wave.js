@@ -22,9 +22,11 @@
    });
  }
  function selectService(i,{animate=true,announce=true}={}){
-   i=Math.max(0,Math.min(count-1,Number(i)));if(!Number.isFinite(i))return;
+   i=Math.max(0,Math.min(count-1,Number(i)));if(!Number.isInteger(i))return;
    const changed=active!==i;active=i;scene.dataset.active=i;
-   labels.forEach((label,k)=>{label.setAttribute('aria-pressed',String(k===i));label.tabIndex=k===i?0:-1});
+   labels.forEach((label,k)=>{label.setAttribute('data-active',String(k===i));
+     if(mobile.matches)label.setAttribute('aria-pressed',String(k===i));
+     label.tabIndex=k===i?0:-1});
    nodes.forEach((node,k)=>{node.setAttribute('aria-pressed',String(k===i));node.tabIndex=-1});
    $('#focus-title').innerHTML=lines[i].map(line=>`<span>${line}</span>`).join('');
    $('#focus-title').classList.toggle('long',i===2);$('#focus-title').classList.toggle('medium',[4,5].includes(i));
@@ -39,6 +41,18 @@
  }
 
  labels.forEach((label,i)=>{label.setAttribute('aria-label',`${number(i)}. ${services[i].title}`);label.tabIndex=i===0?0:-1});
+ function configureLabels(){
+   labels.forEach((label,i)=>{
+     if(mobile.matches){
+       label.removeAttribute('href');label.setAttribute('role','button');
+       label.setAttribute('aria-pressed',String(i===active));
+     }else{
+       label.removeAttribute('role');label.removeAttribute('aria-pressed');
+       label.href=services[i].page;
+     }
+   });
+ }
+ configureLabels();
  const serviceSlider=$('.service-map');
  function syncServiceSlider(i,animate=true){
    if(!mobile.matches)return;
@@ -75,7 +89,16 @@
    label.addEventListener('pointerenter',e=>{if(mobile.matches||e.pointerType==='touch')return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>selectService(i),75)});
    
    label.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
-   label.addEventListener('focus',()=>selectService(i));label.addEventListener('click',()=>selectService(i));
+   label.addEventListener('focus',()=>selectService(i));
+   label.addEventListener('click',e=>{
+     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
+     clearTimeout(hoverTimer);
+     if(mobile.matches)e.preventDefault();
+     if(active!==i)selectService(i);
+   });
+   label.addEventListener('keydown',e=>{
+     if(mobile.matches&&(e.key===' '||e.key==='Enter')){e.preventDefault();selectService(i);}
+   });
  });
  nodes.forEach((node,i)=>{node.addEventListener('pointerenter',e=>{if(!mobile.matches&&e.pointerType!=='touch')selectService(i)});node.addEventListener('click',()=>selectService(i));node.addEventListener('focus',()=>selectService(i))});
  function focusSelection(){labels[active].focus({preventScroll:true})}
@@ -305,7 +328,7 @@
  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&pointer.active)pointer.pressed=true},{passive:true});
  addEventListener('pointerup',()=>{pointer.pressed=false},{passive:true});
  document.documentElement.addEventListener('pointerleave',hideCursor);
- addEventListener('resize',resize);mobile.addEventListener('change',()=>{selectService(active,{animate:false,announce:false});resize()});
+ addEventListener('resize',resize);mobile.addEventListener('change',()=>{configureLabels();selectService(active,{animate:false,announce:false});resize()});
  const sceneObserver=new ResizeObserver(scheduleGeometry);sceneObserver.observe(scene);sceneObserver.observe(layer);
  reduced.addEventListener('change',()=>{if(reduced.matches)document.getAnimations().forEach(a=>a.cancel());hideCursor();resize();wake()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;hideCursor()}else wake()});

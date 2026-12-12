@@ -12,7 +12,7 @@ function make(path,options={}){
  const notice={hidden:true},accept={addEventListener:(key,fn)=>on('accept',fn)};
  const root={classList,dataset:{},};
  const doc={documentElement:root,referrer:options.referrer||'',cookie:'',body:{style:{},classList:{contains:()=>false}},addEventListener:on,getElementById:id=>id==='cookie-notice'?notice:id==='cookie-accept'?accept:{getBoundingClientRect:()=>({top:1000-y})}};
- const sandbox={window:win,document:doc,history:{scrollRestoration:'auto'},URL,location:new URL('https://medtech.sechenov.ru/'+path),performance:{getEntriesByType:()=>[{type:options.back?'back_forward':'navigate'}]},sessionStorage:storage,localStorage:storage,innerWidth:options.width||1440,innerHeight:900,scrollY:y,scrollX:0,requestAnimationFrame:fn=>frames.push(fn),setTimeout:(fn,delay)=>{timers.set(++timerId,{fn,delay});return timerId},clearTimeout:id=>timers.delete(id),scrollTo:v=>{scroll=v;y=v.top;sandbox.scrollY=y}};
+ const sandbox={window:win,document:doc,history:{scrollRestoration:'auto',state:options.entry||null,replaceState(v){this.state=v}},URL,location:new URL('https://medtech.sechenov.ru/'+path),performance:{getEntriesByType:()=>[{type:options.back?'back_forward':'navigate'}]},sessionStorage:storage,localStorage:storage,innerWidth:options.width||1440,innerHeight:900,scrollY:y,scrollX:0,requestAnimationFrame:fn=>frames.push(fn),setTimeout:(fn,delay)=>{timers.set(++timerId,{fn,delay});return timerId},clearTimeout:id=>timers.delete(id),scrollTo:v=>{scroll=v;y=v.top;sandbox.scrollY=y}};
  win.addEventListener=on;win.SECHENOV_SITE={state:{active:4,scene:1},selectAudience:(i)=>{win.selected=i}};
  vm.createContext(sandbox);
  return {win,notice,doc,sandbox,classes,timers,frames,run:code=>vm.runInContext(code,sandbox),fire:(name,event={})=>(events[name]||[]).forEach(fn=>fn(event)),scroll:()=>scroll,frame:()=>{const pending=frames.splice(0);pending.forEach(fn=>fn())},time:delay=>{for(const [id,t] of [...timers])if(t.delay===delay){timers.delete(id);t.fn()}}};
@@ -53,8 +53,19 @@ c3.notice.hidden=false;c3.fire('pageshow');assert.equal(c3.notice.hidden,true);
 // A service selection survives full reload; an explicit breadcrumb wins over the older saved service.
 const previousRecord=shared.get('sechenov.home-position.v1');
 let serviceHome=make('index.html',{y:2010});serviceHome.win.SECHENOV_SITE.state.scene=2;
-serviceHome.win.SECHENOV_LIVE_WAVE={state:{service:1}};serviceHome.run(nav);serviceHome.fire('pagehide');
+serviceHome.win.SECHENOV_LIVE_WAVE={state:{service:1},selectService(i){this.state.service=i;}};serviceHome.run(nav);serviceHome.fire('pagehide');
 assert.equal(JSON.parse(shared.get('sechenov.home-position.v1')).service,1);
+// A menu link to 02 must not restore a saved visit to 03. Back/Forward have separate positions.
+const entry03=serviceHome.sandbox.history.state;
+for(const path of ['index.html#audiences','#audiences']){
+ const menu=make(path,{referrer:'https://medtech.sechenov.ru/web-development.html'});menu.run(nav);
+ assert.equal(menu.win.SECHENOV_NAVIGATION.returnState,null,'menu target wins over the previous service');
+}
+const otherHome=make('index.html#audiences',{y:995});otherHome.run(nav);otherHome.fire('pagehide');
+const history03=make('index.html',{back:true,entry:entry03});history03.run(nav);history03.win.SECHENOV_NAVIGATION.restore();
+assert.equal(history03.scroll().top,2010,'Back uses the service history entry instead of newer audience state');
+serviceHome.fire('pageshow',{persisted:true});serviceHome.frame();serviceHome.frame();assert.equal(serviceHome.scroll().top,2010);
+serviceHome.fire('pagehide');
 let serviceBack=make('index.html',{back:true});serviceBack.win.SECHENOV_LIVE_WAVE={selectService:i=>{serviceBack.win.selectedService=i}};serviceBack.run(nav);serviceBack.win.SECHENOV_NAVIGATION.restore();assert.equal(serviceBack.win.selectedService,1);
 let serviceDetail=make('web-analytics-reporting.html');serviceDetail.run(nav);
 serviceDetail.fire('click',{button:0,target:{closest:()=>({href:'https://medtech.sechenov.ru/index.html#services',hasAttribute:k=>k==='data-home-service',dataset:{homeService:'6'}})}});
