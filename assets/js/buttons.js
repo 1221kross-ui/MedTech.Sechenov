@@ -90,3 +90,31 @@
  window.addEventListener('pagehide',()=>reset(true));
  reduce.addEventListener('change',()=>reset(true));fine.addEventListener('change',()=>reset(true));
 })();
+
+function setupPanel(dialog){
+ const heading=dialog.querySelector('h2');
+ if(heading){heading.id='panel-heading';dialog.setAttribute('aria-labelledby',heading.id)}
+ else dialog.removeAttribute('aria-labelledby');
+ const address=dialog.querySelector('.contact-email');
+ const copy=dialog.querySelector('.copy-email');
+ if(!address||!copy)return;
+ const email=address.getAttribute('href').slice(7).split('?')[0];
+ if(document.documentElement.dataset.project==='clinic'){
+  address.href='mailto:'+email+'?subject='+encodeURIComponent('Сайт клиники — обсуждение задачи');
+ }
+ const status=copy.nextElementSibling;
+ copy.onclick=async()=>{
+  status.textContent='';
+  try{
+   await navigator.clipboard.writeText(email);
+   status.textContent='Адрес скопирован';
+  }catch{
+   if(!copy.isConnected||!dialog.open)return;
+   const node=address.firstChild;
+   const range=document.createRange(),selection=getSelection();
+   range.setStart(node,0);range.setEnd(node,email.length);
+   selection.removeAllRanges();selection.addRange(range);
+   status.textContent='Скопируйте выделенный адрес вручную.';
+  }
+ };
+}

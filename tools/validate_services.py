@@ -69,7 +69,7 @@ for name,d in docs.items():
   html=(ROOT/name).read_text()
   footer=html.split('<footer ',1)[1].split('</footer>',1)[0]
   lines=re.findall('<span class="centre-line">([^<]+)</span>',footer)
-  check([' '.join(line.split()) for line in lines]==['Центр цифрового дизайна','и коммуникаций в здравоохранении'],f'Footer identity {name}')
+  check([' '.join(line.split()) for line in lines]==['Центр цифрового дизайна и коммуникаций','в здравоохранении'],f'Footer identity {name}')
   contact=html.split('id="contact"',1)[1].split('</section>',1)[0]
   check('class="contact-brief"' in contact and '<details' not in contact and 'mailto:' in contact and 'data-panel=' not in contact,f'Open brief and direct email {name}')
   check('class="article-nav"' in html and 'page-transitions.js' in html and 'theme.js' in html,f'Page shell {name}')
@@ -83,5 +83,5 @@ for name,d in docs.items():
 for p in pages:
  for theme in ['light','dark']:check((ROOT/f'assets/images/services/{p["slug"]}-{theme}.svg').exists(),'Art')
  check((ROOT/f'assets/images/services/{p["slug"]}-og.png').exists(),'OG')
-report={'version':'2.5.1','status':'passed','html_documents':len(files),'service_pages':8,'indexable_urls':len(urls),'themes_with_art':2,'checks':['sitemap coverage, canonicals, robots.txt and clinic project link','local paths and hash anchors','unique H1, ids, title and description','ARIA references','JSON-LD parse','SVG XML parse','JavaScript syntax','8 service destinations and crawlable hero links','02 manual selection markup','8 desktop service links in display order','30 cross-links between audiences','competencies targets in all page headers','14 two-line footer signatures and open email briefs','8 separate service and audience directories','service hero without duplicate eyebrow'],'browser_rendering':'Structural validation only. Historical browser checks: QA-2.4.2.md','limits':['No Safari/Firefox device testing','No live indexing or search-query frequency measurements']}
+report={'version':'2.5.5','status':'passed','html_documents':len(files),'service_pages':8,'indexable_urls':len(urls),'themes_with_art':2,'checks':['sitemap coverage, canonicals, robots.txt and clinic project link','local paths and hash anchors','unique H1, ids, title and description','ARIA references','JSON-LD parse','SVG XML parse','JavaScript syntax','8 service destinations and crawlable hero links','02 manual selection markup','8 desktop service links in display order','30 cross-links between audiences','competencies targets in all page headers','14 two-line footer signatures and open email briefs','8 separate service and audience directories','service hero without duplicate eyebrow'],'browser_rendering':'Structural validation only. Historical browser checks: QA-2.4.2.md','limits':['No Safari/Firefox device testing','No live indexing or search-query frequency measurements']}
 (ROOT/'VALIDATION-SERVICES.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False))

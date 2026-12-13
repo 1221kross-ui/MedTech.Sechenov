@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse, json, re, shutil
 from site_index import write_index
-from build_audiences import esc, icon, button, text_link, make_header, make_footer, PROJECTS, project_visual, social_card
+from build_audiences import esc, icon, button, text_link, make_header, make_footer, PROJECTS, project_visual, social_card, clinic_project_button
 from typography import typography
 
 from service_art import illustration
@@ -30,7 +30,7 @@ def showcase(page):
           'analytics':[('monitor','Событие'),('chart','Отчёт'),('search','Гипотеза')]
         }[page['key']]
         diagram=('<div class="flow-example"><div class="flow-rail" aria-hidden="true"></div>'+
-                 ''.join(f'<div>{icon(k)}<span dir="auto">{esc(v)}</span></div>' for k,v in entries)+'</div>')
+                 ''.join(f'<div><span class="flow-icon" aria-hidden="true">{icon(k)}</span><span dir="auto">{esc(v)}</span></div>' for k,v in entries)+'</div>')
     return '<figure class="case-visual">'+diagram+'<figcaption>Схема · '+esc(caption)+'</figcaption></figure>'
 
 def generate(root,base):
@@ -63,9 +63,11 @@ def generate(root,base):
             solutions=''.join(f'<article class="solution-card">{icon(i)}<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></article>' for i,t,d in page['solutions']),
             solutions_heading=split_heading(page["solutions_heading"]),
             project_name=split_heading(project[1]), project_text=esc(project[2]), project_type=esc(project[3]),
-            project_link=text_link(PROJECTS[project[0]]['domain'],PROJECTS[project[0]]['url'],'project-link external-link') if project[0]!='scheme' else '',
+            project_link=text_link(PROJECTS[project[0]]['domain'],PROJECTS[project[0]]['url'],'project-link external-link') if project[0] not in ('scheme','clinic') else '',
             project_visual=showcase(page),
-            secondary_link=f'<a href="{secondary["url"]}" class="external-link">{esc(secondary["name"])} <span aria-hidden="true">↗</span></a>',
+            project_case_button=clinic_project_button(project[0]),
+            secondary_case_button=clinic_project_button(page['related'][0]),
+            secondary_link=esc(secondary['name']) if page['related'][0]=='clinic' else f'<a href="{secondary["url"]}" class="external-link">{esc(secondary["name"])} <span aria-hidden="true">↗</span></a>',
             secondary_note=esc(page['related'][1]),
             steps=''.join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for t,d in page['steps']),
             process=''.join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for t,d in page['process']),

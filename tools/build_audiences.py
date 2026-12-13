@@ -116,11 +116,14 @@ def text_link(label,href,extra_class='',panel=False):
     return '<a class="'+('text-link '+extra_class).rstrip()+'" href="'+esc(href)+'"'+(' data-panel="contact"' if panel else '')+'>'+esc(label)+' '+arrow+'</a>'
 
 
+def clinic_project_button(key):
+    return button('О ПРОЕКТЕ','project-sechenovclinic.html').replace('class="cut-button"', 'class="cut-button clinic-project-button"') if key=='clinic' else ''
+
 def make_header(source):
     found = re.search(r'<header class="site-header[\s\S]+?</header>', source)
     if not found:
         raise ValueError('Original site header missing')
-    result = found.group(0)
+    result = found.group(0).replace('href="#contact-scene"', 'href="#contact"')
     result = result.replace('href="#"', 'href="index.html"')
     for section in ['audiences', 'projects', 'services']:
         result = result.replace(f'href="#{section}"', f'href="index.html#{section}"')
@@ -143,9 +146,6 @@ def make_footer(source):
     footer=re.search(r'<footer class="contact-footer">[\s\S]*?</footer>',source).group(0)
     footer=footer.replace('href="#site"','href="index.html#site"')
     brand=re.search(r'<a class="footer-brand"[\s\S]*?</a>',footer).group(0)
-    brand=re.sub(r'<span class="footer-brand-label">.*?</span></span>', 
-                 '<span class="footer-brand-label"><span class="centre-line">Центр цифрового дизайна</span> '
-                 '<span class="centre-line">и коммуникаций в здравоохранении</span></span>',brand,flags=re.S)
     legal=re.search(r'<p class="footer-legal"[\s\S]*?</p>',footer).group(0)
     year=re.search(r'<span class="footer-year"[\s\S]*?</span>',footer).group(0)
     iso=re.search(r'<span class="footer-iso"[\s\S]*?</span>',footer).group(0)
@@ -327,9 +327,11 @@ def generate(root, source_dir, base):
             'mailto':'mailto:design@staff.sechenov.ru',
             'solutions':''.join(f'<article class="solution-card">{icon(symbol)}<div><h3>{esc(title)}</h3><p>{esc(text)}</p></div></article>' for symbol,title,text in page['solutions']),
             'project_name':split_heading(name),'project_text':esc(desc),'project_type':esc(kind),
-            'project_link':text_link(project['domain'],project['url'],'project-link external-link'),
+            'project_link':text_link(project['domain'],project['url'],'project-link external-link') if key!='clinic' else '',
             'project_visual':project_visual(key,caption),
-            'secondary_link':f'<a href="{esc(secondary["url"])}">{esc(secondary["name"])} <span aria-hidden="true">↗</span></a>',
+            'project_case_button':clinic_project_button(key),
+            'secondary_case_button':clinic_project_button(other),
+            'secondary_link':esc(secondary['name']) if other=='clinic' else f'<a href="{esc(secondary["url"])}">{esc(secondary["name"])} <span aria-hidden="true">↗</span></a>',
             'secondary_note':esc(context),
             'steps':''.join(f'<li><h3>{esc(t)}</h3><p>{esc(p)}</p></li>' for t,p in page['steps']),
             'source_links':'<div class="source-links">'+''.join(f'<a href="{esc(url)}">{esc(label)}</a>' for label,url in page['source_links'])+'</div>' if page.get('source_links') else '',

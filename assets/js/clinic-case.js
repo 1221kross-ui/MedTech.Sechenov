@@ -1,14 +1,24 @@
 (()=>{
- const choices=[...document.querySelectorAll('.modes button')];
- const messages=[document.getElementById('scenario').textContent,'Когда фамилия уже известна, можно сразу открыть список врачей. Разбираться в структуре больниц и отделений для этого не нужно.','Если на руках направление, удобнее начать с названия исследования или процедуры. Вход в каталог услуг находится рядом с поиском врача.','Для тех, кто ищет дистанционную консультацию, мы выделили отдельный переход в телемедицину.'];
+ const panel=document.querySelector('#scenario');
+ const routes=[
+  [panel.querySelector('strong').textContent,panel.querySelector('p').textContent,'search/?type=symptom','Открыть поиск'],
+  ['Врачи → Список специалистов → Профиль','Найдите врача по фамилии и откройте его профиль. Сверьте специальность и выберите «Записаться» в шапке сайта.','expert/','К списку врачей'],
+  ['Услуги → Прейскурант','Найдите исследование или процедуру по названию. Для записи воспользуйтесь кнопкой в шапке сайта.','services/','Открыть прейскурант'],
+  ['Телемедицина → Дистанционная консультация','Уточните условия дистанционного приёма в разделе «Телемедицина» на сайте клиники.','','На сайт клиники']
+ ];
  const cards=[...document.querySelectorAll('.clinic-cards button')];
- function choose(i){
-  choices.forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)));
-  cards.forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.option===i)));
-  document.getElementById('scenario').textContent=messages[i];
- }
- choices.forEach((b,i)=>b.onclick=()=>choose(i));
- cards.forEach(b=>b.onclick=()=>choose(+b.dataset.option));
+ cards.forEach(b=>{
+  b.setAttribute('aria-controls','scenario');
+  b.onclick=()=>{
+   cards.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+   const [heading,text,path,action]=routes[+b.dataset.option];
+   panel.querySelector('strong').textContent=heading;
+   panel.querySelector('p').textContent=text;
+   const link=panel.querySelector('a');
+   link.href='https://sechenovclinic.ru/'+path;
+   link.textContent=action+' ↗';
+  };
+ });
  const stack=document.querySelector('.anatomy'),layers=stack.querySelectorAll('[data-layer]');
  function selectLayer(button){
   const step=button.dataset.layer;
@@ -25,9 +35,10 @@
  });
 
 const host=document.querySelector('#reel'),btn=document.querySelector('.player'),cover=host.firstElementChild;
-const pref=matchMedia('(prefers-reduced-motion: reduce)'),url=host.dataset.media;
+const pref=matchMedia('(prefers-reduced-motion: reduce)'),light=!!navigator.connection?.saveData||['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType),
+url=host.dataset.media==='assets/sechenovclinic.mp4'&&(light||matchMedia('(max-width:760px)').matches)?host.dataset.mobileMedia:host.dataset.media;
 const gif=/\.gif($|\?)/i.test(url);
-let playing=false, visible=false, enabled=!pref.matches, ready=false;
+let playing=false, visible=false, enabled=!pref.matches&&!light, ready=false;
 const media=document.createElement(gif?'img':'video');
 media.setAttribute('aria-label',cover.alt);
 if(!gif){media.loop=true;media.muted=true;media.playsInline=true;media.poster=cover.src;media.preload='none'}
@@ -49,8 +60,13 @@ function sync(){
 btn.hidden=false;
 btn.onclick=()=>{enabled=!playing;sync()};
 media.onerror=()=>{enabled=false;sync();host.replaceChildren(cover);btn.hidden=true};
-pref.onchange=()=>{enabled=!pref.matches;sync()};
+pref.onchange=()=>{enabled=!pref.matches&&!light;sync()};
 document.addEventListener('visibilitychange',sync);
 new IntersectionObserver(entries=>{visible=entries[0].intersectionRatio>=.25;sync()},{threshold:[0,.25]}).observe(host);
+ if(!gif)media.onloadedmetadata=()=>{
+  const seconds=Math.round(media.duration);
+  document.querySelector('.reel-controls progress').max=media.duration;
+  document.querySelector('.reel-controls span').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+ };
  if(!gif)media.ontimeupdate=()=>{document.querySelector('progress').value=media.currentTime};
 })();

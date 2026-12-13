@@ -26,12 +26,20 @@
 <link rel="stylesheet" href="assets/css/page-transitions.css">
 <script src="assets/js/page-transitions.js"></script>
 <link rel="stylesheet" href="assets/css/footer-branding.css">
-<script defer src="assets/js/clinic-case.js"></script><script defer src="assets/js/stats.js"></script></head>
+<script defer src="assets/js/clinic-case.js"></script><script defer src="assets/js/stats.js"></script>  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Сеченовклиник — редизайн сайта Клинического центра">
+  <meta property="og:description" content="Как помочь пациенту начать поиск с фамилии врача или симптома. Прототип, компоненты и мобильная версия сайта.">
+  <meta property="og:url" content="https://medtech.sechenov.ru/project-sechenovclinic.html">
+  <meta property="og:image" content="https://medtech.sechenov.ru/assets/clinic-share.jpg">
+  <meta property="og:image:alt" content="Сайт Сеченовклиник на компьютере и смартфоне">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://medtech.sechenov.ru/"}, {"@type": "ListItem", "position": 2, "name": "Избранные проекты", "item": "https://medtech.sechenov.ru/#projects"}, {"@type": "ListItem", "position": 3, "name": "Сеченовклиник", "item": "https://medtech.sechenov.ru/project-sechenovclinic.html"}]}</script>
+</head>
 <body class="audience-page clinic-case">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header container grid">
-  <div class="brand-lockup"><a href="index.html#site" class="brand-link" aria-label="Сеченовский Университет — наука о жизни" data-home-hero><img data-theme-image="brand" class="brand-logo" src="assets/images/university-logo-light.svg" alt="Сеченовский Университет. Наука о жизни." width="808" height="217"></a><span class="brand-separator" aria-hidden="true"></span><p class="centre-name"><span class="centre-line">Центр цифрового дизайна</span><span class="centre-line">и коммуникаций</span><span class="centre-line">в здравоохранении</span></p></div>
-  <nav class="site-nav" aria-label="Основная навигация"><a href="index.html#audiences" data-site-scene="audiences">КОМПЕТЕНЦИИ</a><a href="index.html#projects" data-site-scene="projects">ПРОЕКТЫ</a><a href="index.html#services" data-site-scene="services">УСЛУГИ</a><button class="theme-toggle" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Тёмная тема"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.4 14A8.7 8.7 0 0 1 10 3.6 8.7 8.7 0 1 0 20.4 14Z" stroke-linejoin="round"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke-linecap="round"/></svg></button></nav>
+  <div class="brand-lockup"><a href="index.html#site" class="brand-link" aria-label="Сеченовский Университет — наука о жизни" data-home-hero><img data-theme-image="brand" class="brand-logo" src="assets/images/university-logo-light.svg" alt="Сеченовский Университет. Наука о жизни." width="808" height="217"></a><span class="brand-separator" aria-hidden="true"></span><p class="centre-name"><span class="centre-line">Центр цифрового дизайна и коммуникаций</span><span class="centre-line">в здравоохранении</span></p></div>
+  <nav class="site-nav" aria-label="Основная навигация"><a href="index.html#audiences" data-site-scene="audiences">КОМУ ПОМОГАЕМ</a><a href="index.html#projects" data-site-scene="projects">ПРОЕКТЫ</a><a href="index.html#services" data-site-scene="services">УСЛУГИ</a><button class="theme-toggle" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Тёмная тема"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.4 14A8.7 8.7 0 0 1 10 3.6 8.7 8.7 0 1 0 20.4 14Z" stroke-linejoin="round"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke-linecap="round"/></svg></button></nav>
   <a class="cut-button " href="#contact" data-panel="contact"><svg class="button-shape" viewBox="0 0 290 56" preserveAspectRatio="none" aria-hidden="true"><path d="M7.99194 55.6461L271.683 55.9932C273.802 55.9932 275.835 55.1567 277.336 53.6613L287.646 43.4133C289.153 41.9121 290 39.8724 290 37.7451V8.3469C290 3.9318 286.423 0.346901 282.008 0.346901L18.3173 -0.000198364C16.1983 -0.000198364 14.1651 0.836296 12.6637 2.3317L2.35448 12.5797C0.847258 14.0809 2.04043e-07 16.1206 2.04043e-07 18.2479L0 47.6461C0 52.0612 3.57681 55.6461 7.99194 55.6461Z"/></svg><span class="button-label">НАПИСАТЬ НАМ</span><svg class="button-arrow" viewBox="230 18 24 20" aria-hidden="true"><path d="M248.91 26.9997L243.294 21.4133L244.705 19.9954L252.038 27.2907C252.227 27.4784 252.333 27.7336 252.333 27.9997C252.333 28.2658 252.227 28.5209 252.038 28.7086L244.705 36.0039L243.294 34.586L248.91 28.9997L231.333 28.9997L231.333 26.9997L248.91 26.9997Z"/></svg></a>
   <div class="mobile-header-actions"><button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Тёмная тема"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.4 14A8.7 8.7 0 0 1 10 3.6 8.7 8.7 0 1 0 20.4 14Z" stroke-linejoin="round"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke-linecap="round"/></svg></button><button class="menu-button mono" id="menu-button" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
  </header>
@@ -47,7 +55,7 @@
    <a class="cut-button" href="https://sechenovclinic.ru/" target="_blank" rel="noopener noreferrer"><svg class="button-shape" viewBox="0 0 290 56" preserveAspectRatio="none" aria-hidden="true"><path d="M7.99194 55.6461L271.683 55.9932C273.802 55.9932 275.835 55.1567 277.336 53.6613L287.646 43.4133C289.153 41.9121 290 39.8724 290 37.7451V8.3469C290 3.9318 286.423 0.346901 282.008 0.346901L18.3173 -0.000198364C16.1983 -0.000198364 14.1651 0.836296 12.6637 2.3317L2.35448 12.5797C0.847258 14.0809 2.04043e-07 16.1206 2.04043e-07 18.2479L0 47.6461C0 52.0612 3.57681 55.6461 7.99194 55.6461Z"/></svg><span class="button-label">ОТКРЫТЬ САЙТ</span><svg class="button-arrow" viewBox="230 18 24 20" aria-hidden="true"><path d="M248.91 26.9997L243.294 21.4133L244.705 19.9954L252.038 27.2907C252.227 27.4784 252.333 27.7336 252.333 27.9997C252.333 28.2658 252.227 28.5209 252.038 28.7086L244.705 36.0039L243.294 34.586L248.91 28.9997L231.333 28.9997L231.333 26.9997L248.91 26.9997Z"/></svg></a>
   </div>
   <div class="media-wrap">
-   <figure id="reel" data-media="assets/sechenovclinic.mp4"><img src="assets/poster.webp" alt="Сеченовклиник: сайт на компьютере и смартфоне" width="1920" height="1080"></figure>
+   <figure id="reel" data-media="assets/sechenovclinic.mp4" data-mobile-media="assets/sechenovclinic-mobile.mp4"><img src="assets/poster.webp" alt="Сеченовклиник: сайт на компьютере и смартфоне" width="1920" height="1080"></figure>
    <div class="reel-controls"><button type="button" class="player" aria-controls="reel" hidden>Смотреть</button><progress value="0" max="12" aria-label="Время воспроизведения"></progress><span>00:12</span></div>
   </div>
  </section>
@@ -57,15 +65,15 @@
       <div class="page-container">
         <span class="article-nav-label">На этой странице</span>
         <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="sections-list"><span>На этой странице</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-        <div class="article-nav-links" id="sections-list"><a href="#task">Задача</a><a href="#paths">Навигация</a><a href="#phone">На телефоне</a><a href="#result">Результат</a></div>
+        <div class="article-nav-links" id="sections-list"><a href="#task">Задача</a><a href="#paths">Навигация</a><a href="#phone">На телефоне</a><a href="#result">Что сделали</a></div>
         <a class="text-link article-nav-contact" href="#contact" data-panel="contact">НАПИСАТЬ НАМ <svg class="button-arrow" viewBox="230 18 24 20" aria-hidden="true"><path d="M248.91 26.9997L243.294 21.4133L244.705 19.9954L252.038 27.2907C252.227 27.4784 252.333 27.7336 252.333 27.9997C252.333 28.2658 252.227 28.5209 252.038 28.7086L244.705 36.0039L243.294 34.586L248.91 28.9997L231.333 28.9997L231.333 26.9997L248.91 26.9997Z"/></svg></a>
       </div>
     </nav>
 <section id="task" class="page-container">
  <div class="spread brief-intro">
  <div class="section-copy"><div class="section-band">01 / Задача</div><h2>Один сайт<br><span>для сети клиник</span></h2></div>
- <div class="story case-copy"><p>Клинический центр Сеченовского Университета объединяет больницы, институты и специализированные центры. Пациенту не обязательно знать, как устроена эта система, чтобы найти нужную помощь.</p>
- <p>При редизайне мы решали две задачи: дать человеку несколько способов начать поиск и сохранить общую логику для профилей разных подразделений.</p></div>
+ <div class="story case-copy"><p>Пациенту нужно найти специалиста, не разбираясь в структуре больниц и отделений.</p>
+ <p><strong>Роль Центра.</strong> Мы спроектировали навигацию, разработали дизайн и собрали страницы из общих компонентов.</p></div>
  </div>
  <div class="anatomy" data-step="3">
   <div class="diagram case-visual">
@@ -106,42 +114,45 @@
    </div>
   </div>
   <div class="layer-list case-copy" role="group" aria-label="Этапы создания главной страницы">
-   <button type="button" data-layer="3" aria-pressed="true"><span>03</span><strong>Готовая страница</strong><small>С первого экрана можно перейти к записи. Ниже — специалисты, карта клиник и программы обследований.</small></button>
-   <button type="button" data-layer="2" aria-pressed="false"><span>02</span><strong>Компоненты</strong><small>Строка поиска, кнопка записи и карточки повторяются в разных разделах. Знакомые элементы проще найти.</small></button>
-   <button type="button" data-layer="1" aria-pressed="false"><span>01</span><strong>Прототип</strong><small>Сначала определили, что пациенту нужно сразу, а что можно показать дальше по мере прокрутки.</small></button>
+   <button type="button" data-layer="3" aria-pressed="true"><span>03</span><strong>Готовая страница</strong><small>Вынесли запись в шапку, а список специалистов и карту клиник разместили ниже.</small></button>
+   <button type="button" data-layer="2" aria-pressed="false"><span>02</span><strong>Компоненты</strong><small>Сделали едиными строку поиска, кнопку записи и карточки разделов.</small></button>
+   <button type="button" data-layer="1" aria-pressed="false"><span>01</span><strong>Прототип</strong><small>Сгруппировали четыре входа в поиск рядом с главным баннером.</small></button>
   </div>
  </div>
 </section>
 <section id="paths" class="path-block">
  <div class="spread page-container">
   <div class="section-copy"><div class="section-band">02 / Навигация</div><h2>С чего начать <span>поиск?</span></h2>
-  <p>На главной мы вынесли четыре быстрых перехода. Выберите один из них, чтобы разобрать сценарий пациента.</p>
-  <div class="modes" role="group" aria-label="Точки входа">
-   <button aria-pressed="true" data-x="0" data-y="1">Симптом</button><button aria-pressed="false" data-x="1" data-y="0">Врачи</button><button aria-pressed="false" data-x="1" data-y="1">Услуги</button><button aria-pressed="false" data-x="0" data-y="0">Телемедицина</button>
-  </div>
-  <p id="scenario" aria-live="polite">Пациент знает, что его беспокоит, но не знает, к кому обратиться. Для начала поиска ему не нужно выбирать специальность врача.</p>
+  <p>Выберите карточку, чтобы увидеть следующий шаг пациента.</p>
   </div>
   <div class="case-visual"><div class="clinic-cards" role="group" aria-label="Быстрые переходы на макете">
    <button type="button" aria-pressed="false" data-option="3">Телемедицина</button>
    <button type="button" aria-pressed="false" data-option="1">Врачи</button>
    <button type="button" aria-pressed="true" data-option="0">Симптом</button>
    <button type="button" aria-pressed="false" data-option="2">Услуги</button>
+  </div>
+  <div id="scenario" aria-live="polite" aria-atomic="true">
+   <strong>Симптом → Поиск по сайту</strong>
+   <p>Введите жалобу в строку поиска. Выберите подходящий материал и уточните у контакт-центра, к кому записаться.</p>
+   <a href="https://sechenovclinic.ru/search/?type=symptom" target="_blank" rel="noopener">Открыть поиск ↗</a>
   </div></div>
  </div>
 </section>
 <section id="phone" class="phone-stage">
  <div class="spread page-container">
   <div class="phone-art case-visual"><img src="assets/images/clinic-mobile.png" alt="Акции Клинического центра на телефоне" loading="lazy" width="942" height="2048"></div>
-  <div class="section-copy"><div class="section-band">03 / Мобильная версия</div><h2>Условия и действие <span>рядом</span></h2><p>На небольшом экране легко потерять связь между описанием акции и кнопкой. Поэтому мы поместили название, короткое пояснение и переход к подробностям в одну карточку.</p><p>Главное предложение занимает всю ширину. Остальные стоят парами: так на экране видны сразу несколько программ, и их можно сравнить.</p></div>
+  <div class="section-copy"><div class="section-band">03 / Мобильная версия</div><h2>Условия и действие <span>рядом</span></h2><p>На телефоне пациенту важно видеть, что он выбирает и куда нажать. В профиле врача это фамилия, специальность и запись.</p>
+ <div class="doctor-demo" role="img" aria-label="Схема профиля: фамилия и специальность врача рядом с записью"><small>Схема профиля</small><div><span>Фамилия врача<br><small>Специальность</small></span><b>Записаться →</b></div></div>
+ <p>Тот же принцип использовали в акциях: условия предложения и переход к подробностям собраны в одной карточке.</p></div>
  </div>
 </section>
 <section id="result" class="spread page-container">
- <div class="section-copy"><div class="section-band">04 / Результат</div><h2>Масштаб <span>проекта</span></h2><p>На одном сайте собраны услуги, врачи и подразделения. Поиск и запись доступны из шапки, а частые сценарии вынесены на первый экран.</p></div>
+ <div class="section-copy"><div class="section-band">04 / Что сделали</div><h2>Масштаб <span>проекта</span></h2><p>На первом экране можно перейти к поиску по симптому, выбрать врача, найти услугу или открыть телемедицину. Кнопка записи доступна в шапке сайта.</p></div>
  <div class="counts case-copy" id="stats"><div class="stats-metric"><b data-count-to="83"><span class="stats-count-value" aria-hidden="true">83</span><span class="count-label">83</span></b>задачи по проекту</div><div class="stats-metric"><b data-count-to="170"><span class="stats-count-value" aria-hidden="true">170</span><span class="count-label">170</span>+</b>профилей подразделений</div></div>
 </section>
-<section id="contact" class="page-container end-project"><a href="index.html#projects" data-site-scene="projects">← Все проекты</a><a class="cut-button" href="#contact" data-panel="contact" aria-haspopup="dialog" aria-controls="dialog"><svg class="button-shape" viewBox="0 0 290 56" preserveAspectRatio="none" aria-hidden="true"><path d="M7.99194 55.6461L271.683 55.9932C273.802 55.9932 275.835 55.1567 277.336 53.6613L287.646 43.4133C289.153 41.9121 290 39.8724 290 37.7451V8.3469C290 3.9318 286.423 0.346901 282.008 0.346901L18.3173 -0.000198364C16.1983 -0.000198364 14.1651 0.836296 12.6637 2.3317L2.35448 12.5797C0.847258 14.0809 2.04043e-07 16.1206 2.04043e-07 18.2479L0 47.6461C0 52.0612 3.57681 55.6461 7.99194 55.6461Z"/></svg><span class="button-label">ОБСУДИТЬ ПРОЕКТ</span><svg class="button-arrow" viewBox="230 18 24 20" aria-hidden="true"><path d="M248.91 26.9997L243.294 21.4133L244.705 19.9954L252.038 27.2907C252.227 27.4784 252.333 27.7336 252.333 27.9997C252.333 28.2658 252.227 28.5209 252.038 28.7086L244.705 36.0039L243.294 34.586L248.91 28.9997L231.333 28.9997L231.333 26.9997L248.91 26.9997Z"/></svg></a></section>
+<section id="contact" class="page-container end-project"><a href="index.html#projects" data-site-scene="projects">← К избранным проектам</a><a class="cut-button" href="#contact" data-panel="contact" aria-haspopup="dialog" aria-controls="dialog"><svg class="button-shape" viewBox="0 0 290 56" preserveAspectRatio="none" aria-hidden="true"><path d="M7.99194 55.6461L271.683 55.9932C273.802 55.9932 275.835 55.1567 277.336 53.6613L287.646 43.4133C289.153 41.9121 290 39.8724 290 37.7451V8.3469C290 3.9318 286.423 0.346901 282.008 0.346901L18.3173 -0.000198364C16.1983 -0.000198364 14.1651 0.836296 12.6637 2.3317L2.35448 12.5797C0.847258 14.0809 2.04043e-07 16.1206 2.04043e-07 18.2479L0 47.6461C0 52.0612 3.57681 55.6461 7.99194 55.6461Z"/></svg><span class="button-label">ОБСУДИТЬ ПОХОЖИЙ ПРОЕКТ</span><svg class="button-arrow" viewBox="230 18 24 20" aria-hidden="true"><path d="M248.91 26.9997L243.294 21.4133L244.705 19.9954L252.038 27.2907C252.227 27.4784 252.333 27.7336 252.333 27.9997C252.333 28.2658 252.227 28.5209 252.038 28.7086L244.705 36.0039L243.294 34.586L248.91 28.9997L231.333 28.9997L231.333 26.9997L248.91 26.9997Z"/></svg></a></section>
   </main>
-    <div class="audience-footer-shell container"><footer class="contact-footer revised-footer"><div class="footer-identity"><a class="footer-brand" href="index.html#site" aria-label="Сеченовский Университет — наука о жизни" data-home-hero data-brand-lockup><img class="footer-logo" data-theme-image="brand" src="assets/images/university-logo-light.svg" width="808" height="217" alt="Сеченовский Университет. Наука о жизни."><span class="footer-brand-separator" aria-hidden="true"></span><span class="footer-brand-label"><span class="centre-line">Центр цифрового дизайна</span> <span class="centre-line">и коммуникаций в здравоохранении</span></span></a><p class="footer-legal">ФГАОУ ВО Первый МГМУ имени И.М. Сеченова Минздрава России</p></div><div class="footer-bottom"><span class="footer-year">© 2026</span><span class="footer-iso">ISO 9001:2015</span><a class="privacy-link" href="https://www.sechenov.ru/univers/structure/administration/upravlenie-pravovogo-obespecheniya-i-kadrovoy-politiki/otdel-kadrov/acts/polozhenie-ob-obrabotke-i-zashchite-personalnykh-dannykh/" target="_blank" rel="noopener">Политика конфиденциальности</a></div></footer></div>
+    <div class="audience-footer-shell container"><footer class="contact-footer revised-footer"><div class="footer-identity"><a class="footer-brand" href="index.html#site" aria-label="Сеченовский Университет — наука о жизни" data-home-hero data-brand-lockup><img class="footer-logo" data-theme-image="brand" src="assets/images/university-logo-light.svg" width="808" height="217" alt="Сеченовский Университет. Наука о жизни."><span class="footer-brand-separator" aria-hidden="true"></span><span class="footer-brand-label"><span class="centre-line">Центр цифрового дизайна и коммуникаций</span><span class="centre-line">в здравоохранении</span></span></a><p class="footer-legal">ФГАОУ ВО Первый МГМУ имени И.М. Сеченова Минздрава России</p></div><div class="footer-bottom"><span class="footer-year">© 2026</span><span class="footer-iso">ISO 9001:2015</span><a class="privacy-link" href="https://www.sechenov.ru/univers/structure/administration/upravlenie-pravovogo-obespecheniya-i-kadrovoy-politiki/otdel-kadrov/acts/polozhenie-ob-obrabotke-i-zashchite-personalnykh-dannykh/" target="_blank" rel="noopener">Политика конфиденциальности</a></div></footer></div>
     <div class="site-cursor-glow" id="site-cursor-glow" aria-hidden="true"></div>
     <canvas class="cursor-trail" id="cursor-trail" aria-hidden="true"></canvas>
     <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>

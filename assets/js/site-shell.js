@@ -11,7 +11,7 @@
    document.body.style.left=(-savedX)+'px';document.body.style.top=(-savedScroll)+'px';document.body.style.width=document.documentElement.clientWidth+'px';
    document.body.classList.add('modal-open');dialog.showModal();
   }
-  content.innerHTML=window.SECHENOV_SHELL_PANELS[kind];dialog.scrollTop=0;close.focus();hideCursor();
+  content.innerHTML=window.SECHENOV_SHELL_PANELS[kind];setupPanel(dialog);dialog.scrollTop=0;close.focus();hideCursor();
   menu?.setAttribute('aria-expanded',String(kind==='menu'));
  }
  function closeDialog(){
@@ -20,7 +20,7 @@
  }
  document.addEventListener('click',event=>{
   const panel=event.target.closest('[data-panel]');
-  if(panel){event.preventDefault();openDialog(panel.dataset.panel);return;}
+  if(panel&&!(panel.href&&(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))){event.preventDefault();openDialog(panel.dataset.panel);return;}
   if(dialog.open&&event.target.closest('[data-site-scene]'))closeDialog();
  });
  menu?.setAttribute('aria-haspopup','dialog');menu?.setAttribute('aria-controls','dialog');menu?.setAttribute('aria-expanded','false');

@@ -60,3 +60,45 @@
  .audience-footer-shell .contact-footer .footer-brand[data-brand-lockup]{gap:clamp(8px,2.6vw,14px)}
  .audience-footer-shell .contact-footer [data-brand-lockup] .footer-brand-separator{height:30px}
 }
+
+.dialog .copy-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:12px 0 20px;font-size:15px;line-height:1.35}
+.dialog .copy-email{font:inherit;background:transparent;border:1px solid currentColor;color:var(--accent);border-radius:8px;padding:9px 14px;cursor:pointer}
+.dialog .copy-email:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.dialog .copy-email:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* The same two signature lines are used in each header and footer. */
+.site-header .centre-name{flex:0 1 auto;max-width:none;min-width:0}
+.site-header .centre-name .centre-line,
+.contact-footer [data-brand-lockup] .centre-line{display:block;white-space:nowrap}
+.site-header .centre-name .centre-line+.centre-line:before{content:none}
+.contact-footer [data-brand-lockup] .footer-brand-label{max-width:none}
+@media(min-width:901px){
+ .site-header .brand-lockup{gap:clamp(12px,1.3vw,24px)}
+ .site-header .centre-name{font-size:clamp(10px,.72vw,14px)}
+}
+@media(max-width:900px){
+ .site-header .brand-lockup{gap:8px;min-width:0}
+ .site-header .brand-link{flex-basis:clamp(48px,15vw,104px)}
+ .site-header .centre-name{font-size:clamp(7px,1.88vw,11px);font-weight:400;line-height:1.35}
+}
+@media(max-width:360px){
+ .site-header .brand-lockup{gap:6px}
+ .site-header .brand-link{flex-basis:48px}
+ .site-header .centre-name{font-size:7px}
+}
+.contact-footer [data-brand-lockup] .footer-brand-label{font-size:clamp(10px,.72vw,14px)}
+@media(max-width:600px){
+ .contact-footer [data-brand-lockup] .footer-brand-label,
+ .audience-footer-shell .contact-footer [data-brand-lockup] .footer-brand-label{font-size:clamp(8px,2.1vw,12px);line-height:1.35}
+ .contact-footer [data-brand-lockup] .footer-logo,
+ .audience-footer-shell .contact-footer [data-brand-lockup] .footer-logo{width:clamp(76px,23vw,124px)}
+ .contact-footer .footer-brand[data-brand-lockup]{gap:10px}
+}
+/* Project actions share the native button style and preserve external site links. */
+.project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;min-width:0}
+.case-copy .project-actions{margin-top:24px}
+.case-copy .project-actions .project-link{margin-top:0}
+.project-actions .clinic-project-button{width:auto;min-width:158px;max-width:100%;height:52px;min-height:52px;font:12px var(--mono);gap:14px;justify-content:center;padding:0 22px;flex-shrink:0}
+.case-extra>.project-actions{grid-column:10/-1;justify-self:end;justify-content:flex-end}
+@media(max-width:1100px){.case-extra>.project-actions{grid-column:1/-1;justify-self:start;justify-content:flex-start}}
+@media(max-width:600px){.project-actions{gap:12px 20px}.case-copy .project-actions{margin-top:20px}}

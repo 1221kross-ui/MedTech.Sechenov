@@ -13,6 +13,9 @@ def write_index(root, base):
     for page in projects:
         urls.append(page.name)
         html = page.read_text(encoding='utf-8')
+        prev = re.search(r'<link rel="canonical" href="(.+)/'+re.escape(page.name)+'">', html)
+        if prev:
+            html = html.replace(prev[1]+'/', base+'/')
         tag = '<link rel="canonical" href="'+base+'/'+page.name+'">'
         html, count = re.subn(r'<link rel="canonical" href="[^"]*">', lambda _: tag, html)
         if count == 0:

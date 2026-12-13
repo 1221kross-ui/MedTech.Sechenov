@@ -144,3 +144,23 @@ progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress
  .end-project{padding-block:24px}
  .clinic-case .phone-art{min-height:clamp(248px,75vw,404px)}
 }
+
+/* Сценарий расположен сразу под управлением на всех ширинах. */
+#paths .spread{align-items:start}
+#scenario{margin-top:20px;min-height:11em;line-height:1.45}
+#scenario strong{font-weight:500;display:block;font-size:1.15em;color:var(--accent)}
+.clinic-case #scenario p{margin:8px 0;font:inherit;color:inherit}
+#scenario a{display:inline-block;padding-block:8px;color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.clinic-cards button:after{clip-path:polygon(25% 47%,47% 47%,47% 25%,53% 25%,53% 47%,75% 47%,75% 53%,53% 53%,53% 75%,47% 75%,47% 53%,25% 53%)}
+.clinic-cards button[aria-pressed=true]:after{clip-path:polygon(22% 51%,28% 45%,44% 61%,73% 31%,79% 37%,44% 73%)}
+.clinic-case main .end-project .cut-button{width:min(360px,100%);gap:12px;padding-inline:20px;font-size:clamp(12px,1vw,16px)}
+.doctor-demo{margin:24px 0;color:#131848;background:#f3f7ff;border-radius:16px;padding:clamp(14px,2vw,24px)}
+.doctor-demo>small{font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#434c87}
+.doctor-demo>div{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px;font-size:clamp(16px,1.3vw,24px)}
+.doctor-demo b{background:#205bff;color:white;border-radius:8px;padding:12px 16px;font-weight:500;font-size:.88em}
+@media(max-width:900px){#scenario{min-height:12em}.clinic-case #paths .spread{gap:20px}}
+@media(max-width:400px){.clinic-case main .end-project .cut-button{padding-inline:12px;gap:7px;font-size:11px}}
+
+#paths #scenario{text-align:left}
+#paths #scenario strong{display:block}
+#paths #scenario a{min-height:44px}
