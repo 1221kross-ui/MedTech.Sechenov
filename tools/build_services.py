@@ -2,7 +2,7 @@
 """Build service pages after build_audiences.py. Keep the approved site shell."""
 from pathlib import Path
 import argparse, json, re, shutil
-from xml.sax.saxutils import escape as xml_escape
+from site_index import write_index
 from build_audiences import esc, icon, button, text_link, make_header, make_footer, PROJECTS, project_visual, social_card
 from typography import typography
 
@@ -101,8 +101,7 @@ def generate(root,base):
     (root/'index.html').write_text(home)
     for item in items:item['page']=bykey[item['id']]['slug']+'.html'
     wave.write_text(script[:start]+json.dumps(items,ensure_ascii=False,indent=2)+script[start+end:])
-    allpages=['']+[p['slug']+'.html' for p in audiences+pages]
-    (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+xml_escape(base+'/'+p)+'</loc></url>' for p in allpages)+'</urlset>\n')
+    allpages=write_index(root,base)
     report=['# Страницы услуг','',f'Основной адрес: {base}','']
     for p in pages:
         report+=['## '+p['name'],'','URL: '+p['slug']+'.html','Поисковое намерение (гипотеза, не данные частотности): '+p['intent'],'Title: '+p['title'],'Description: '+p['description'],'','### '+p['h1'],p['lead'],'','### '+p['solutions_heading']]

@@ -25,7 +25,7 @@ for p in files:
  check(sum(t=='h1' for t,_ in d.tags)==1,f'H1 {p.name}')
  check('{{' not in s,f'Unresolved template {p.name}')
  for t,a in d.tags:
-  for prop in ['href','src','poster']:
+  for prop in ['href','src','poster','data-media']:
    v=a.get(prop,'');u=urlparse(v)
    if not v or u.scheme or u.netloc:continue
    local=unquote(u.path);target=ROOT/local if local else p
@@ -44,7 +44,15 @@ for meta in ['title','description']:
 for p in ROOT.glob('assets/**/*.svg'):ET.parse(p)
 for p in ROOT.glob('assets/js/*.js'):subprocess.run(['node','--check',str(p)],check=True,capture_output=True)
 sitemap=ET.parse(ROOT/'sitemap.xml');urls=[e.text for e in sitemap.findall('.//{*}loc')]
-check(len(urls)==15,'Sitemap size')
+origin=next(a['href'] for t,a in docs['index.html'].tags if t=='link' and a.get('rel')=='canonical').rstrip('/')
+expected={origin+'/'+('' if name=='index.html' else name) for name in docs if name!='404.html'}
+check(len(urls)==len(expected) and set(urls)==expected,'Sitemap: every public page exactly once')
+check('Sitemap: '+origin+'/sitemap.xml' in (ROOT/'robots.txt').read_text().splitlines(),'Robots sitemap URL')
+check('project-sechenovclinic.html' in docs and any(a.get('href')=='project-sechenovclinic.html' for t,a in docs['index.html'].tags if t=='a'),'Clinic project')
+for name,d in docs.items():
+ if name=='404.html':continue
+ canonical=[a.get('href') for t,a in d.tags if t=='link' and a.get('rel')=='canonical']
+ check(canonical==[origin+'/'+('' if name=='index.html' else name)],f'Canonical {name}')
 for slug in slugs:check(any(v.endswith('/'+slug) for v in urls),f'Sitemap {slug}')
 wave=(ROOT/'assets/js/services-data.js').read_text();services,_=json.JSONDecoder().raw_decode(wave[wave.index('['):])
 check([s['id'] for s in services]==[s['key'] for s in pages],'Service order')
@@ -75,5 +83,5 @@ for name,d in docs.items():
 for p in pages:
  for theme in ['light','dark']:check((ROOT/f'assets/images/services/{p["slug"]}-{theme}.svg').exists(),'Art')
  check((ROOT/f'assets/images/services/{p["slug"]}-og.png').exists(),'OG')
-report={'version':'2.4.2','status':'passed','html_documents':len(files),'service_pages':8,'indexable_urls':len(urls),'themes_with_art':2,'checks':['local paths and hash anchors','unique H1, ids, title and description','ARIA references','JSON-LD parse','SVG XML parse','JavaScript syntax','8 service destinations and crawlable hero links','02 manual selection markup','8 desktop service links in display order','30 cross-links between audiences','competencies targets in all page headers','14 two-line footer signatures and open email briefs','8 separate service and audience directories','service hero without duplicate eyebrow'],'browser_rendering':'Separate manual and browser checks: QA-2.4.2.md','limits':['No Safari/Firefox device testing','No live indexing or search-query frequency measurements']}
+report={'version':'2.5.1','status':'passed','html_documents':len(files),'service_pages':8,'indexable_urls':len(urls),'themes_with_art':2,'checks':['sitemap coverage, canonicals, robots.txt and clinic project link','local paths and hash anchors','unique H1, ids, title and description','ARIA references','JSON-LD parse','SVG XML parse','JavaScript syntax','8 service destinations and crawlable hero links','02 manual selection markup','8 desktop service links in display order','30 cross-links between audiences','competencies targets in all page headers','14 two-line footer signatures and open email briefs','8 separate service and audience directories','service hero without duplicate eyebrow'],'browser_rendering':'Structural validation only. Historical browser checks: QA-2.4.2.md','limits':['No Safari/Firefox device testing','No live indexing or search-query frequency measurements']}
 (ROOT/'VALIDATION-SERVICES.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False))

@@ -13,7 +13,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
-from xml.sax.saxutils import escape as xml_escape
+from site_index import write_index
 from typography import typography
 
 
@@ -378,9 +378,7 @@ def generate(root, source_dir, base):
         url=page['slug']+'.html'
         if item.get('page')!=url:item['page']=url;data_changed=True
     if data_changed:data_path.write_text(prefix+marker+json.dumps(audience_data,ensure_ascii=False,indent=2)+';\n')
-    urls=[base+'/']+[base+'/'+p['slug']+'.html' for p in pages]
-    (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+xml_escape(url)+'</loc></url>\n' for url in urls)+'</urlset>\n')
-    (root/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\nSitemap: '+base+'/sitemap.xml\n')
+    write_index(root,base)
     # A readable content inventory is also useful to editors and to the next developer.
     lines=['# Страницы целевых аудиторий ЦЦДиК','',f'Основной адрес: {base}','']
     for page in pages:
